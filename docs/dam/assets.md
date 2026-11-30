@@ -146,19 +146,38 @@ Authorization: Bearer {{token}}
 
 ---
 
-## PUT - Get Asset Edit Data
+## GET - Get Asset Edit Data
 
 Return everything the asset edit screen needs in one call — the asset with a full-size preview URL, its comments newest-first, and the complete tag vocabulary you can pick from.
 
 **Endpoint:**
 ```
-PUT {{url}}/api/v1/rest/assets/edit/390
+GET {{url}}/api/v1/rest/assets/edit/390
 ```
 
 **Headers:**
 ```
 Accept: application/json
 Authorization: Bearer {{token}}
+```
+
+> [!NOTE]
+> `GET` only: `PUT` returns `405`. To save changes, use [`PUT /assets/{id}`](#put-update-asset).
+
+---
+
+## GET - Asset Tags
+
+Return an asset's tags and whether [AI tagging](./ai-tagging.md) is still running. Scope: `api.dam.assets.tags`.
+
+**Endpoint:**
+```
+GET {{url}}/api/v1/rest/assets/412/tags
+```
+
+**Response:**
+```json
+{ "success": true, "ai_tagging_pending": false, "data": [{ "id": 3, "name": "sale" }, { "id": 9, "name": "summer" }] }
 ```
 
 ---
@@ -199,6 +218,8 @@ Instead of binaries you can pass `files` as a **comma-separated list of public U
 
 > [!IMPORTANT]
 > Remote URLs are guarded against SSRF. Only `http` and `https` are accepted, and every IP the host resolves to must be a public address — loopback, link-local (including the cloud metadata endpoint `169.254.169.254`), private and reserved ranges are all blocked.
+>
+> Fetched files must be within the maximum upload size.
 
 ---
 
@@ -275,7 +296,7 @@ Authorization: Bearer {{token}}
 ```
 
 > [!WARNING]
-> An asset that is still attached to a product or a category cannot be deleted. Detach it from its [linked resources](./linked-resources.md) first, otherwise the request is refused and the file is left in place.
+> An asset that is still attached to a product or a category cannot be deleted. Detach it from its [linked resources](./linked-resources.md) first, otherwise the request is refused with `409 Conflict` (previously `404`).
 
 ---
 

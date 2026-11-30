@@ -61,12 +61,13 @@ https://yourdomain.com/api/v1/rest
 | `GET` | `/assets` | List assets, with filters and pagination |
 | `GET` | `/assets/{id}` | Fetch one asset with its tags, properties, comments and linked resources |
 | `GET` | `/assets/{id}/metadata` | Read the embedded EXIF/IPTC metadata |
-| `PUT` | `/assets/edit/{id}` | Fetch the asset edit payload |
+| `GET` | `/assets/edit/{id}` | Fetch the asset edit payload (`PUT` returns `405`) |
+| `GET` | `/assets/{id}/tags` | Read an asset's tags and whether AI tagging is still pending |
 | `POST` | `/assets` | Upload one or more files, or fetch them from URLs |
 | `POST` | `/assets/reupload` | Replace an asset's file, keeping its ID |
 | `PUT` | `/assets/{id}` | Update asset metadata |
 | `GET` | `/assets/download/{id}` | Get a 10-minute download URL |
-| `DELETE` | `/assets/{id}` | Delete an asset |
+| `DELETE` | `/assets/{id}` | Delete an asset (`409` if it is still linked to a product or category) |
 
 ### Directories — [full reference](./directories.md)
 
@@ -105,6 +106,7 @@ https://yourdomain.com/api/v1/rest
 | `POST` | `/tags` | Attach a tag to an asset |
 | `DELETE` | `/tags` | Detach a tag from an asset |
 | `POST` | `/tags/bulk` | Assign tags to up to 500 assets at once |
+| `POST` | `/tags/ai` | Queue AI tagging for up to 1,000 existing assets |
 | `DELETE` | `/tags/{id}` | Delete a tag from the vocabulary entirely |
 
 ### Shares — [full reference](./shares.md)
@@ -135,11 +137,11 @@ Two independent layers decide what a request can do.
 
 | Group | Keys |
 |---|---|
-| Assets | `api.dam.assets`, `.getById`, `.metadata`, `.upload`, `.re-upload`, `.edit`, `.update`, `.download`, `.delete` |
+| Assets | `api.dam.assets`, `.getById`, `.metadata`, `.upload`, `.re-upload`, `.edit`, `.update`, `.download`, `.delete`, `.tags` |
 | Directories | `api.dam.directory`, `.getById`, `.create`, `.edit`, `.delete` |
 | Comments | `api.dam.comment`, `.getById`, `.create`, `.edit`, `.delete` |
 | Properties | `api.dam.property`, `.getById`, `.create`, `.edit`, `.delete` |
-| Tags | `api.dam.tags`, `.all`, `.create`, `.delete`, `.bulk-assign`, `.destroy` |
+| Tags | `api.dam.tags`, `.all`, `.create`, `.delete`, `.bulk-assign`, `.destroy`, `.ai-tag` |
 | Shares | `api.dam.shares`, `.get`, `.getById`, `.create`, `.update`, `.revoke`, `.reauthorize`, `.delete` |
 | Linked Resources | `api.dam.linked-resource`, `.get` |
 

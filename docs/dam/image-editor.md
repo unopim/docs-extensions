@@ -30,6 +30,8 @@ You must provide at least a crop region or output dimensions, otherwise the edit
 
 > Provide at least a crop region or output dimensions.
 
+Output size is capped at 10,000 px per side and 40 MP in total. See [Image editor limits](./configuration.md#image-editor-limits-env-only).
+
 ### 2. Brightness & Contrast
 
 *Adjust light and tone.*

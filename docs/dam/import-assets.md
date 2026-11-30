@@ -11,6 +11,9 @@ There are two ways to do it, and the difference is whether the asset **files** t
 
 The ZIP bundle is the newer of the two and is what an export with **With Media** produces, so the round trip works without you rearranging anything.
 
+> [!TIP]
+> To load files into the asset library itself — with folders, tags and properties, and no products involved — use the **Assets** import type instead. See [Importing Assets](./asset-import.md).
+
 ---
 
 ## How Asset Columns Work

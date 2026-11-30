@@ -52,10 +52,13 @@ If you try to leave with changes still pending, you are asked to confirm first, 
 |---|---|---|
 | **Auto-tag assets with AI** | Off | Tags newly uploaded images automatically. |
 | **Platform** | Use default platform | The Magic AI platform used for tagging. Only active platforms whose provider supports images are listed. The field is disabled until one exists — add it under **Settings → Magic AI → Platforms**. |
+| **Model** | The platform's first compatible model | The model used for tagging. Only the selected platform's models that can read images are listed; generation-only models are left out. |
 | **Max tags** | `8` | Maximum tags suggested per image (1–20). |
 | **AI tagging rate limit** | `60` | Maximum AI tagging requests per minute (1–120). Lower it to match your AI provider's limit. |
 
 Tagging runs as a separate queued job after the upload finishes, so a queue worker must be running. It applies only to images, and only when the uploading user has both **Asset → Update** and **Tags → Create** permissions (for REST API uploads, the API key needs the matching asset update and tag create scopes). Images larger than `DAM_AI_TAGGING_MAX_FILE_SIZE` (10 MB by default) are skipped. If the AI call fails, the upload still succeeds without tags.
+
+These settings also apply to manual tagging. See [AI Tagging](./ai-tagging.md).
 
 ---
 
@@ -96,7 +99,7 @@ The four Interface and Directory settings can also be set in `.env`. They map li
 | `DAM_EXPLORER_BOOKMARKS_ENABLED` | Show Bookmark Panel | `false` |
 | `DAM_EXPLORER_SHOW_TREE` | Show Directory Tree | `true` |
 
-The AI Tagging settings map to `DAM_AI_TAGGING_ENABLED`, `DAM_AI_TAGGING_PLATFORM_ID`, `DAM_AI_TAGGING_MAX_TAGS`, and `DAM_AI_TAGGING_RATE_LIMIT_PER_MINUTE`. `DAM_AI_TAGGING_MAX_FILE_SIZE` (bytes, default `10485760`) has no UI.
+The AI Tagging settings map to `DAM_AI_TAGGING_ENABLED`, `DAM_AI_TAGGING_PLATFORM_ID`, `DAM_AI_TAGGING_MODEL`, `DAM_AI_TAGGING_MAX_TAGS`, and `DAM_AI_TAGGING_RATE_LIMIT_PER_MINUTE`. `DAM_AI_TAGGING_MAX_FILE_SIZE` (bytes, default `10485760`) has no UI.
 
 > [!IMPORTANT]
 > **The Configuration page wins over `.env`.** Once saved, these values are read from the database on every DAM request and override whatever `.env` says. If you set `DAM_EXPLORER_ENABLED=true` in `.env` but the toggle is off on the Configuration page, Explorer stays **off**.
@@ -160,6 +163,10 @@ DAM_IMPORT_BUNDLE_MAX_COMPRESSION_RATIO=200
 
 An import that trips one of these stops with a message naming the limit, for example *"The archive expands to more than 5120 MB."*
 
+### Image editor limits (env only)
+
+`DAM_IMAGE_EDIT_MAX_DIMENSION` (default `10000` px, longest side) and `DAM_IMAGE_EDIT_MAX_PIXELS` (default `40000000`) cap how far the [image editor](./image-editor.md) can resize an image. A resize above either cap returns `422`.
+
 Remember to clear config cache after editing `.env`:
 
 ```bash
@@ -173,4 +180,5 @@ php artisan config:clear
 - [Explorer View](./explorer.md) — what the Explorer toggle turns on
 - [Uploading Assets](./uploading-assets.md) — the upload behaviour these settings tune
 - [Importing Assets](./import-assets.md) — where the bundle limits apply
+- [AI Tagging](./ai-tagging.md) — what the AI Tagging settings drive
 - [Setup](./setup.md) — granting the Configuration permission

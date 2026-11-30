@@ -17,6 +17,8 @@ Instead these run as **queued background jobs**. DAM starts the job, returns imm
 | **Mass move** | Explorer → *Move to…* |
 | **Mass copy** | Explorer → *Copy to…* |
 | **Upload processing** — metadata extraction, PDF/video thumbnails, AI tagging | After every upload or re-upload, including REST API uploads |
+| **[AI tagging](./ai-tagging.md), [asset import](./asset-import.md) / [export](./asset-export.md)** | Generate AI Tags actions; Data Transfer jobs of type **Assets** |
+| **[Asset webhooks](./webhooks.md)** | Asset create/update, on the `webhooks` queue |
 
 Everything else — renaming an asset or directory, tagging by hand — happens immediately in the request. The uploaded file itself is stored during the request; only the processing listed above is queued.
 

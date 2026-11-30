@@ -4,6 +4,9 @@ Tags are free-form labels you attach to assets — `summer-campaign`, `approved`
 
 DAM gives tags a dedicated management page at **DAM → Tags**, and three ways to attach them to assets.
 
+> [!TIP]
+> DAM can also suggest tags for images with AI — on upload, or for existing assets. See [AI Tagging](./ai-tagging.md).
+
 ---
 
 ## The Tags Page

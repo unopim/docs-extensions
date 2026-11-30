@@ -2,6 +2,9 @@
 
 UnoPim lets you export your digital assets — images, videos, documents — together with your product and category data in a single export job. Everything comes down bundled together, and the archive you get back is the same shape the [importer](./import-assets.md#importing-an-asset-bundle-zip) reads, so you can move a catalogue between instances without rearranging anything.
 
+> [!TIP]
+> To export the asset library on its own — every asset's path, folders, tags and properties, optionally with the files — use the **Assets** export type. See [Exporting Assets](./asset-export.md).
+
 ---
 
 ## Step 1 — Go to Exports

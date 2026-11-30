@@ -166,6 +166,29 @@ Tags are added, never replaced: existing tags on those assets are left untouched
 
 ---
 
+## POST - Generate AI Tags
+
+Queue [AI tagging](./ai-tagging.md) for existing assets. Scope: `api.dam.tags.ai-tag`.
+
+**Endpoint:**
+```
+POST {{url}}/api/v1/rest/tags/ai
+```
+
+**Body (JSON):** `asset_ids`: 1 to 1,000 asset IDs.
+```json
+{ "asset_ids": [412, 413, 414] }
+```
+
+**Response:**
+```json
+{ "success": true, "queued": 2, "skipped": 1, "message": "2 asset(s) queued for AI tagging. 1 skipped because only images can be AI tagged." }
+```
+
+`skipped` counts IDs that were not queued: non-images, inaccessible assets and unknown IDs. The call returns `422` if AI tagging is disabled or none of the assets is an image. Poll [`GET /assets/{id}/tags`](./assets.md#get-asset-tags) for the result.
+
+---
+
 ## DELETE - Delete a Tag from the Vocabulary
 
 Remove a tag entirely. It is detached from every asset that used it.

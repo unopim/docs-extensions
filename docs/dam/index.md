@@ -55,10 +55,14 @@ This matters most in DAM, where you move between folders, assets, and the edit s
 | [Shared links](./shared-links.md) | Send an asset or a whole folder to someone outside UnoPim with an expiring, revocable link |
 | [Directory permissions](./directory-permissions.md) | Scope a role to specific folders, enforced across the UI and the REST API |
 | [Tags](./tags.md) | A tag management page, plus tagging and recursive mass-tagging from the gallery |
+| [AI tagging](./ai-tagging.md) | Auto-tag images on upload, or generate tags for existing assets from the edit page, a mass action, the Explorer, or the API |
 | [Product bulk edit](./product-bulk-edit.md) | Set asset attributes on many products at once from the bulk-edit spreadsheet |
-| [Import & export](./import-assets.md) | Assign assets to products and categories in bulk from a CSV, and export them bundled together |
+| [Asset import](./asset-import.md) & [export](./asset-export.md) | Bulk-load the library — files, folders, tags and properties — from CSV/XLSX or a ZIP, and export it back out, as tracked Data Transfer jobs |
+| [Product & category import/export](./import-assets.md) | Assign assets to products and categories in bulk from a CSV, and export them bundled together |
 | [Asset bundles](./import-assets.md#importing-an-asset-bundle-zip) | Export a catalogue *with its asset files*, then import that same ZIP into another instance — folders and assets are recreated for you |
-| [REST API](./api-reference.md) | Full API coverage for assets, directories, tags, properties, comments, shares, and linked resources |
+| [Asset webhooks](./webhooks.md) | `asset.created` and `asset.updated` events for UnoPim Webhooks — signed, logged, and retried on failure |
+| [Dashboard widgets](./dashboard.md) | Library totals, storage used, and assets by type on the UnoPim dashboard |
+| [REST API](./api-reference.md) | Full API coverage for assets, directories, tags (including AI tagging), properties, comments, shares, and linked resources |
 
 ### Supported File Types
 
