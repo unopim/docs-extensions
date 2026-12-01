@@ -19,10 +19,10 @@ DAM **3.0** is the release that moves the module onto **UnoPim v3.0**, and it is
 
 The sequence:
 
-1. Upgrade **PHP to 8.4** — UnoPim 3.0 requires it, so this comes before anything else.
+1. Upgrade **PHP to 8.4** - UnoPim 3.0 requires it, so this comes before anything else.
 2. Upgrade **UnoPim to 3.0** following the core upgrade guide.
 3. Upgrade **DAM** with the script or Composer steps below.
-4. Restart queue workers and clear caches — both are covered in [After Upgrading](#after-upgrading).
+4. Restart queue workers and clear caches - both are covered in [After Upgrading](#after-upgrading).
 
 Check where you landed:
 
@@ -32,11 +32,11 @@ php artisan dam:version   # expect 3.x
 
 ### What changes for you in 3.0
 
-Nothing in your library moves — directories, assets, permissions, shares, and tags all carry over. What changes is the surface around them:
+Nothing in your library moves - directories, assets, permissions, shares, and tags all carry over. What changes is the surface around them:
 
 - **The admin is now a single-page application.** UnoPim 3.0 loads pages over AJAX and swaps them in place instead of reloading the browser, and DAM runs inside that shell. Navigating between folders, assets, and settings is noticeably faster, with no white flash and no re-downloading of scripts or styles on every click. The URL still updates, so back, forward, refresh, and bookmarks work as before. See [A Single-Page Experience](./index.md#a-single-page-experience).
 - **Breadcrumbs on every DAM page**, so you can jump back up the tree from anywhere.
-- **An unsaved-changes prompt** on the Configuration page, with **Save changes** and **Discard**. Because navigation no longer reloads the page, this prompt also intercepts in-app links — not just closing the tab. See [Configuration](./configuration.md#unsaved-changes).
+- **An unsaved-changes prompt** on the Configuration page, with **Save changes** and **Discard**. Because navigation no longer reloads the page, this prompt also intercepts in-app links - not just closing the tab. See [Configuration](./configuration.md#unsaved-changes).
 - **Product and category imports accept a ZIP bundle** carrying both the data file and the asset binaries. See [Importing an asset bundle](./import-assets.md#importing-an-asset-bundle-zip).
 - **Asset paths that do not resolve are now reported** in the import error report instead of being dropped silently.
 
@@ -46,8 +46,8 @@ Nothing in your library moves — directories, assets, permissions, shares, and 
 
 - Take your own database backup. The upgrade takes one too, but a second copy costs nothing.
 - Put the site in maintenance mode if you cannot tolerate a brief interruption.
-- Make sure `php`, `curl`, and `unzip` are available on the server — the script requires all three.
-- Make sure `mysqldump` (MySQL/MariaDB) or `pg_dump` (PostgreSQL) and `tar` are available — `dam:update` uses them for its backup and stops before migrating if the dump fails.
+- Make sure `php`, `curl`, and `unzip` are available on the server - the script requires all three.
+- Make sure `mysqldump` (MySQL/MariaDB) or `pg_dump` (PostgreSQL) and `tar` are available - `dam:update` uses them for its backup and stops before migrating if the dump fails.
 
 ---
 
@@ -65,7 +65,7 @@ The script:
 2. Reads your currently installed version (`php artisan dam:version`).
 3. Looks up the latest release on GitHub. **If you are already up to date, it stops here.**
 4. Downloads and validates the release archive.
-5. Replaces the code in `packages/Webkul/DAM` — **code only**. Your database and your asset files are not touched at this stage.
+5. Replaces the code in `packages/Webkul/DAM` - **code only**. Your database and your asset files are not touched at this stage.
 6. Runs `php artisan dam:update`, which backs up, migrates, publishes, and verifies.
 
 ---
@@ -80,7 +80,7 @@ php artisan dam:update
 php artisan optimize:clear
 ```
 
-`dam:update` is the important part — it takes the backup, applies the new migrations, republishes assets, and verifies no data was lost. See [Artisan Commands](./commands.md#damupdate).
+`dam:update` is the important part - it takes the backup, applies the new migrations, republishes assets, and verifies no data was lost. See [Artisan Commands](./commands.md#damupdate).
 
 ---
 

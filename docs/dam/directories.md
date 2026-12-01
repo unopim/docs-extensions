@@ -28,7 +28,7 @@ GET {{url}}/api/v1/rest/directories?with_assets=true
 ```
 
 > [!NOTE]
-> The tree is scoped to the calling user's [directory permissions](./directory-permissions.md) — you only see the folders your role has been granted.
+> The tree is scoped to the calling user's [directory permissions](./directory-permissions.md) - you only see the folders your role has been granted.
 
 ---
 
@@ -73,7 +73,7 @@ Authorization: Bearer {{token}}
 **Returns** `201` with the new directory, or `403` if you cannot access the parent.
 
 > [!TIP]
-> If your role uses **custom** directory permissions, the folder you just created is granted to your role automatically — you do not have to go back to the role screen to give yourself access to it.
+> If your role uses **custom** directory permissions, the folder you just created is granted to your role automatically - you do not have to go back to the role screen to give yourself access to it.
 
 ---
 
@@ -120,7 +120,7 @@ Accept: application/json
 Authorization: Bearer {{token}}
 ```
 
-**Returns** `202 Accepted` — the deletion runs as a **queued background job**, so a large folder does not block the request. The response body carries the parent directory so you can refresh your view immediately.
+**Returns** `202 Accepted` - the deletion runs as a **queued background job**, so a large folder does not block the request. The response body carries the parent directory so you can refresh your view immediately.
 
 > [!IMPORTANT]
 > The root directory cannot be deleted, and the queue worker must be running for the job to actually execute. See [Artisan Commands](./commands.md) for the queue setup.

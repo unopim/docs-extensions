@@ -122,7 +122,7 @@ Authorization: Bearer {{token}}
 
 ## POST - Bulk Assign Tags
 
-Assign one or more tags to many assets in a single call — the API equivalent of the **Assign Tags** mass action in the admin panel.
+Assign one or more tags to many assets in a single call - the API equivalent of the **Assign Tags** mass action in the admin panel.
 
 **Endpoint:**
 ```
@@ -160,7 +160,7 @@ Authorization: Bearer {{token}}
 ```
 
 > [!IMPORTANT]
-> Assets you cannot access, and IDs that do not exist, are **skipped rather than rejected** — the call still returns `200`. Always compare `count` against the number of IDs you sent to confirm the whole batch landed.
+> Assets you cannot access, and IDs that do not exist, are **skipped rather than rejected** - the call still returns `200`. Always compare `count` against the number of IDs you sent to confirm the whole batch landed.
 
 Tags are added, never replaced: existing tags on those assets are left untouched.
 

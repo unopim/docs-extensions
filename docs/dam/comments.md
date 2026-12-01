@@ -38,7 +38,7 @@ Authorization: Bearer {{token}}
 **Replying to a comment:**
 ```json
 {
-    "comments": "Agreed — I'll re-shoot the pack shot.",
+    "comments": "Agreed - I'll re-shoot the pack shot.",
     "dam_asset_id": 4,
     "parent_id": 12
 }
@@ -113,4 +113,4 @@ Authorization: Bearer {{token}}
 ---
 
 > [!NOTE]
-> Every comment endpoint is also scoped by [directory permissions](./directory-permissions.md) — if you cannot reach the asset, you cannot read or write its comments.
+> Every comment endpoint is also scoped by [directory permissions](./directory-permissions.md) - if you cannot reach the asset, you cannot read or write its comments.

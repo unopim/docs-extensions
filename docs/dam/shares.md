@@ -65,17 +65,17 @@ The `filters` parameter is a **JSON string**. Every entry needs both an `operato
 filters={"<field>":[{"operator":"=","value":"<value>"}]}
 ```
 
-**Example** — every directory share:
+**Example** - every directory share:
 ```
 GET {{url}}/api/v1/rest/shares?filters={"share_type":[{"operator":"=","value":"directory"}]}
 ```
 
-**Example** — every share pointing at asset `390`:
+**Example** - every share pointing at asset `390`:
 ```
 GET {{url}}/api/v1/rest/shares?filters={"target_id":[{"operator":"=","value":390}]}
 ```
 
-**Example** — combine both to find the share for one specific asset:
+**Example** - combine both to find the share for one specific asset:
 ```
 GET {{url}}/api/v1/rest/shares?filters={"share_type":[{"operator":"=","value":"asset"}],"target_id":[{"operator":"=","value":390}]}
 ```
@@ -212,7 +212,7 @@ Authorization: Bearer {{token}}
 | Field | Notes |
 |---|---|
 | `name` | New label. Send `null` or an empty string to clear it. |
-| `expiry_days` | 1–365. Resets the window, counting from **now** — not from when the link was created. |
+| `expiry_days` | 1–365. Resets the window, counting from **now** - not from when the link was created. |
 | `no_expiry` | Set `true` to make an expiring link permanent |
 
 The share type and its target cannot be changed. To point a link at a different asset, create a new share.
@@ -221,7 +221,7 @@ The share type and its target cannot be changed. To point a link at a different 
 
 ## POST - Revoke a Share
 
-Switch a link off. The URL stops working immediately, but the record — and its view and download counts — is kept, so it can be turned back on later.
+Switch a link off. The URL stops working immediately, but the record - and its view and download counts - is kept, so it can be turned back on later.
 
 **Endpoint:**
 ```
@@ -240,7 +240,7 @@ Revoking an already-revoked link returns `success: false` with an explanatory me
 
 ## POST - Reauthorize a Share
 
-Turn a revoked link back on. **The original URL starts working again** — no new token is minted, so the person you sent it to does not need a new link.
+Turn a revoked link back on. **The original URL starts working again** - no new token is minted, so the person you sent it to does not need a new link.
 
 **Endpoint:**
 ```
@@ -280,5 +280,5 @@ Authorization: Bearer {{token}}
 
 ## Related
 
-- [Shared Links](./shared-links.md) — creating and managing shares from the admin panel
-- [Directory Permissions](./directory-permissions.md) — controlling who can create shares
+- [Shared Links](./shared-links.md) - creating and managing shares from the admin panel
+- [Directory Permissions](./directory-permissions.md) - controlling who can create shares

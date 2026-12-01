@@ -1,13 +1,13 @@
 # Exporting Assets with Products and Categories
 
-UnoPim lets you export your digital assets — images, videos, documents — together with your product and category data in a single export job. Everything comes down bundled together, and the archive you get back is the same shape the [importer](./import-assets.md#importing-an-asset-bundle-zip) reads, so you can move a catalogue between instances without rearranging anything.
+UnoPim lets you export your digital assets - images, videos, documents - together with your product and category data in a single export job. Everything comes down bundled together, and the archive you get back is the same shape the [importer](./import-assets.md#importing-an-asset-bundle-zip) reads, so you can move a catalogue between instances without rearranging anything.
 
 > [!TIP]
-> To export the asset library on its own — every asset's path, folders, tags and properties, optionally with the files — use the **Assets** export type. See [Exporting Assets](./asset-export.md).
+> To export the asset library on its own - every asset's path, folders, tags and properties, optionally with the files - use the **Assets** export type. See [Exporting Assets](./asset-export.md).
 
 ---
 
-## Step 1 — Go to Exports
+## Step 1 - Go to Exports
 
 From the left sidebar, navigate to **Data Transfer → Exports**. This page lists all your existing export profiles. You can view, edit, or re-run any of them from here.
 
@@ -19,14 +19,14 @@ To create a new one, click the **Create Export** button in the top-right corner.
 
 ---
 
-## Step 2 — Fill in the Export Profile Details
+## Step 2 - Fill in the Export Profile Details
 
 On the Create Export screen, fill in the required fields:
 
-- **Code** — a unique identifier for this export profile (e.g., `dam-product-export-with-assets`)
-- **Type** — **Products** or **Categories**
-- **File Format** — CSV, XLS, or XLSX
-- **Channel, Locale, and Currency** — select the relevant settings for your export
+- **Code** - a unique identifier for this export profile (e.g., `dam-product-export-with-assets`)
+- **Type** - **Products** or **Categories**
+- **File Format** - CSV, XLS, or XLSX
+- **Channel, Locale, and Currency** - select the relevant settings for your export
 
 ![Create Export form with type Products, CSV format, and the With Media toggle switched on](./assets/export-assets/export-with-media-toggle.png)
 
@@ -47,7 +47,7 @@ Once all the details are filled in, click **Save** to create the profile.
 
 ---
 
-## Step 3 — Run the Export
+## Step 3 - Run the Export
 
 After saving, click **Export Now** to start the export job. You'll be able to see the job running in real time.
 
@@ -59,7 +59,7 @@ When the status changes to **Completed**, the export is done and your file is re
 
 ---
 
-## Step 4 — Download the Export File
+## Step 4 - Download the Export File
 
 Click the **Download Exported File** button to save the file to your device.
 
@@ -80,7 +80,7 @@ dam-product-export-with-assets-products.zip
 
 ![Exported Folders](./assets/category-asset/exported-folder.png)
 
-Media coming from ordinary image, file, or gallery attributes is written alongside, under its own paths — only DAM assets live under `assets/`.
+Media coming from ordinary image, file, or gallery attributes is written alongside, under its own paths - only DAM assets live under `assets/`.
 
 Each asset column in the data file holds the same paths, comma-separated:
 
@@ -93,7 +93,7 @@ An asset assigned to many records is written into the archive **once**, not once
 
 ---
 
-## Step 5 — Verify the Exported Assets
+## Step 5 - Verify the Exported Assets
 
 Once you've extracted the ZIP, open the **assets** folder and confirm that:
 
@@ -110,7 +110,7 @@ Once you've extracted the ZIP, open the **assets** folder and confirm that:
 
 ## Feeding it Back In
 
-The archive you just downloaded can be uploaded straight to an import profile — no unpacking, no path editing. DAM recreates the folders, brings the files into the library, and links them to the imported records.
+The archive you just downloaded can be uploaded straight to an import profile - no unpacking, no path editing. DAM recreates the folders, brings the files into the library, and links them to the imported records.
 
 See [Importing an asset bundle](./import-assets.md#importing-an-asset-bundle-zip).
 
@@ -118,6 +118,6 @@ See [Importing an asset bundle](./import-assets.md#importing-an-asset-bundle-zip
 
 ## Related
 
-- [Importing Products & Categories with Assets](./import-assets.md) — the other half of the round trip
-- [Asset Products](./asset-products.md) — how assets get assigned in the first place
-- [Asset Categories](./asset-categories.md) — asset fields on categories
+- [Importing Products & Categories with Assets](./import-assets.md) - the other half of the round trip
+- [Asset Products](./asset-products.md) - how assets get assigned in the first place
+- [Asset Categories](./asset-categories.md) - asset fields on categories

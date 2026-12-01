@@ -30,7 +30,7 @@ Before running the command, make sure:
 If needed, complete the AWS setup first from the AWS Integration section.
 
 > [!IMPORTANT]
-> DAM stores and reads asset files on S3 whenever the AWS Integration is enabled (it makes `s3` the default filesystem disk). From that moment, DAM looks for **every** asset on S3 — assets that are still only on the local disk show as missing until this command has copied them. Run the migration right after enabling the integration.
+> DAM stores and reads asset files on S3 whenever the AWS Integration is enabled (it makes `s3` the default filesystem disk). From that moment, DAM looks for **every** asset on S3 - assets that are still only on the local disk show as missing until this command has copied them. Run the migration right after enabling the integration.
 >
 > Queue workers apply the AWS settings only when they start. After enabling, disabling, or changing the AWS Integration, run `php artisan queue:restart` so uploads, thumbnails, and other DAM jobs use the same storage as the admin panel.
 
@@ -91,7 +91,7 @@ Use this option when:
 
 If you choose **No**, the command uploads every DAM asset found on the local disk, overwriting any copy already on S3.
 
-With **Yes**, assets that already exist on S3 are skipped entirely — their local files are not deleted, even if you also answer **Yes** to the delete question.
+With **Yes**, assets that already exist on S3 are skipped entirely - their local files are not deleted, even if you also answer **Yes** to the delete question.
 
 ### 2. Delete Files from Local Disk After Upload?
 

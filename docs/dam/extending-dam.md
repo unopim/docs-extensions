@@ -6,7 +6,7 @@ DAM exposes several extension points so you can add behaviour without forking th
 
 ## View Render Events
 
-DAM's main asset screen is peppered with `view_render_event` hooks. Listen to one and your Blade output is injected at that exact point — no view overrides, no publishing.
+DAM's main asset screen is peppered with `view_render_event` hooks. Listen to one and your Blade output is injected at that exact point - no view overrides, no publishing.
 
 | Event | Where it renders |
 |---|---|
@@ -56,7 +56,7 @@ Event::listen('dam.asset.update.after', function ($assetId) {
 });
 ```
 
-The tag event carries the before and after tag names, which is what DAM's own [history tracking](./directory-and-asset-management.md) uses — handy if you need to diff rather than just react.
+The tag event carries the before and after tag names, which is what DAM's own [history tracking](./directory-and-asset-management.md) uses - handy if you need to diff rather than just react.
 
 ### Triggering events without changing data
 
@@ -68,13 +68,13 @@ POST /admin/dam/assets/mass-update
 
 For each asset ID you pass in `indices`, it fires `dam.asset.update.before` and `dam.asset.update.after` and returns. That is its entire job.
 
-It exists so an integration can force a re-sync of selected assets — re-push them to a CDN, rebuild a search index — without editing every asset to make something happen.
+It exists so an integration can force a re-sync of selected assets - re-push them to a CDN, rebuild a search index - without editing every asset to make something happen.
 
 ---
 
 ## Blade Helper Functions
 
-Five global helpers wrap the [directory permission](./directory-permissions.md) service. Use these in your own views and controllers rather than querying the permission tables yourself — they respect the same caching and bypass rules as DAM.
+Five global helpers wrap the [directory permission](./directory-permissions.md) service. Use these in your own views and controllers rather than querying the permission tables yourself - they respect the same caching and bypass rules as DAM.
 
 | Helper | Returns | Use it to |
 |---|---|---|
@@ -93,13 +93,13 @@ Five global helpers wrap the [directory permission](./directory-permissions.md) 
 > [!IMPORTANT]
 > **`view` and `access` are not the same thing.** A role can be allowed to *see* a folder in the tree without being allowed to *act* on it. Use `dam_can_view_dir()` to decide whether to render something, and `dam_can_access_dir()` to decide whether to let the user change something.
 
-Always check `dam_acl_bypass()` first if you are building a query — for an unrestricted role, `dam_accessible_dir_ids()` is not meant to be used as a whitelist.
+Always check `dam_acl_bypass()` first if you are building a query - for an unrestricted role, `dam_accessible_dir_ids()` is not meant to be used as a whitelist.
 
 ---
 
 ## Catalog Sync Listeners
 
-DAM keeps [linked resources](./linked-resources.md) current automatically. When a product or category is saved, a listener reconciles that record's asset mappings — adding new links, removing ones that were cleared.
+DAM keeps [linked resources](./linked-resources.md) current automatically. When a product or category is saved, a listener reconciles that record's asset mappings - adding new links, removing ones that were cleared.
 
 This means you do **not** need to maintain `dam_asset_resource_mappings` yourself. Save the product through the normal repository and the links follow.
 
@@ -120,19 +120,19 @@ Separate from the asset library, DAM exposes three endpoints for the plain file 
 > [!WARNING]
 > The permission names do not read the way you would expect. `file/update` is gated by **`dam.asset.re_upload`**, not `dam.asset.update`, and `file/delete` by **`dam.asset.destroy`**. Granting a role `dam.asset.update` alone will not let it replace a loose file.
 
-Paths are validated against directory traversal — any path containing `..` is rejected outright.
+Paths are validated against directory traversal - any path containing `..` is rejected outright.
 
 ---
 
 ## Working With AJAX Navigation
 
-From UnoPim 3.0 the admin navigates over AJAX rather than reloading — see [A Single-Page Experience](./index.md#a-single-page-experience). DAM runs inside that shell, so any JavaScript you add to a DAM screen has to survive pages being swapped in and out.
+From UnoPim 3.0 the admin navigates over AJAX rather than reloading - see [A Single-Page Experience](./index.md#a-single-page-experience). DAM runs inside that shell, so any JavaScript you add to a DAM screen has to survive pages being swapped in and out.
 
 ### What a visit actually does
 
 A visit fetches the destination with an `X-Ajax-Nav: true` header, then replaces **only the `#app` subtree**. The Vue app is unmounted before the swap and remounted after it, inline page scripts are re-executed, and `document.title`, `<html lang>`, and `dir` are synced from the response. History is pushed with `pushState`, and `popstate` drives back and forward.
 
-Anything you attach **outside** `#app` — a `window` listener, a global timer — survives the swap and will therefore run twice unless you clean it up.
+Anything you attach **outside** `#app` - a `window` listener, a global timer - survives the swap and will therefore run twice unless you clean it up.
 
 ### Events
 
@@ -146,14 +146,14 @@ Three events fire on `document`:
 
 ```js
 document.addEventListener('unopim:navigate:success', (event) => {
-    // event.detail.url — the page that just mounted
+    // event.detail.url - the page that just mounted
     initialiseMyDamWidget();
 });
 ```
 
 ### Blocking a visit
 
-Register a guard to stop navigation — this is exactly how the unsaved-changes prompt works. Return `false` (or a promise resolving to `false`) to cancel:
+Register a guard to stop navigation - this is exactly how the unsaved-changes prompt works. Return `false` (or a promise resolving to `false`) to cancel:
 
 ```js
 window.unopim.registerNavigationGuard(async (url) => {
@@ -173,7 +173,7 @@ window.unopim.visit('/admin/dam/assets');
 
 ### Opting a link out
 
-Some links must not be intercepted — a file download, or a route that has to boot fresh:
+Some links must not be intercepted - a file download, or a route that has to boot fresh:
 
 ```html
 <a href="/admin/dam/export" data-no-ajax-nav>Download</a>
@@ -182,7 +182,7 @@ Some links must not be intercepted — a file download, or a route that has to b
 Links are also left alone automatically when they carry `download`, point at another origin, target anything other than `_self`, or are clicked with <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>/<kbd>Shift</kbd>/<kbd>Alt</kbd> or the middle button.
 
 > [!TIP]
-> If a DAM screen of yours works on first load but breaks after navigating to it, the cause is almost always initialisation that ran once on `DOMContentLoaded`. Move it to `unopim:navigate:success` — or into the Vue component's own lifecycle — so it runs on every visit.
+> If a DAM screen of yours works on first load but breaks after navigating to it, the cause is almost always initialisation that ran once on `DOMContentLoaded`. Move it to `unopim:navigate:success` - or into the Vue component's own lifecycle - so it runs on every visit.
 
 ---
 
@@ -202,6 +202,6 @@ php artisan vendor:publish --provider="Webkul\DAM\Providers\DAMServiceProvider" 
 
 ## Related
 
-- [Directory Permissions](./directory-permissions.md) — the model the helpers wrap
-- [API Reference](./api-reference.md) — the REST surface and its permission keys
-- [Linked Resources](./linked-resources.md) — what the catalog listeners maintain
+- [Directory Permissions](./directory-permissions.md) - the model the helpers wrap
+- [API Reference](./api-reference.md) - the REST surface and its permission keys
+- [Linked Resources](./linked-resources.md) - what the catalog listeners maintain

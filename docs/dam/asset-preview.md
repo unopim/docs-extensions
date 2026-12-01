@@ -1,6 +1,6 @@
 # Previewing Assets
 
-Every asset in the library can be previewed in place — no downloading, no external viewer. Images, video, audio, and PDFs each get a purpose-built viewer.
+Every asset in the library can be previewed in place - no downloading, no external viewer. Images, video, audio, and PDFs each get a purpose-built viewer.
 
 ---
 
@@ -67,7 +67,7 @@ Video and audio files play in a custom player rather than the browser's default 
 | **More Actions → Copy Link** | Copy a direct link to the file (confirms with *"Copied!"*) |
 | **More Actions → Open in New Tab** | Open the raw file in its own tab |
 
-![Video preview with the custom player controls — play/pause, scrub bar, skip, volume, speed, loop, PiP and fullscreen](./assets/asset-preview/video-player-controls.png)
+![Video preview with the custom player controls - play/pause, scrub bar, skip, volume, speed, loop, PiP and fullscreen](./assets/asset-preview/video-player-controls.png)
 
 For audio files, DAM reads the **embedded ID3 cover art** and uses it as both the asset thumbnail in the gallery and the backdrop of the audio player.
 
@@ -75,7 +75,7 @@ For audio files, DAM reads the **embedded ID3 cover art** and uses it as both th
 
 ## PDF Preview
 
-PDFs render page-by-page inside the browser using PDF.js — you can page through the document without leaving DAM.
+PDFs render page-by-page inside the browser using PDF.js - you can page through the document without leaving DAM.
 
 ---
 
@@ -90,7 +90,7 @@ This requires two tools to be installed on the server:
 | `ffmpeg` | Video first-frame thumbnails |
 | `poppler-utils` (provides `pdftoppm`) | PDF first-page thumbnails |
 
-If either is missing, the gallery falls back to a generic file-type icon and a warning is written to the log — nothing breaks, you just do not get a real preview image.
+If either is missing, the gallery falls back to a generic file-type icon and a warning is written to the log - nothing breaks, you just do not get a real preview image.
 
 ### Backfilling existing assets
 
@@ -106,7 +106,7 @@ See [Artisan Commands](./commands.md#dambackfill-thumbnails) for the options.
 
 ## The Info Panel
 
-You do not need to open the asset edit page to check a file's details. The preview carries an **info** control — and the asset card shows *"Click for full details"* on hover — which opens a **File Info** panel:
+You do not need to open the asset edit page to check a file's details. The preview carries an **info** control - and the asset card shows *"Click for full details"* on hover - which opens a **File Info** panel:
 
 | Field | Example |
 |---|---|
@@ -129,12 +129,12 @@ Cards in the gallery are designed so you can identify a file without opening it:
 
 | Cue | Meaning |
 |---|---|
-| **Colour-coded extension badge** | The file type at a glance — PDF, MP4, XLSX and so on each get their own colour |
+| **Colour-coded extension badge** | The file type at a glance - PDF, MP4, XLSX and so on each get their own colour |
 | **Play overlay** | The asset is a video |
 | **Audio icon or cover art** | The asset is audio; embedded album art is used when present |
 | **Faded thumbnail** | A real thumbnail has not been generated yet |
 
-Hovering a card reveals its action buttons — **Preview**, **Edit image**, download and delete — which work independently of the card click.
+Hovering a card reveals its action buttons - **Preview**, **Edit image**, download and delete - which work independently of the card click.
 
 When a directory is empty, DAM shows a dedicated empty state rather than a blank pane.
 
@@ -142,10 +142,10 @@ When a directory is empty, DAM shows a dedicated empty state rather than a blank
 
 ## Metadata
 
-The **Metadata** tab on the asset edit page shows the technical metadata extracted from the file — dimensions, camera data, codec, duration, and so on, depending on the file type. This data is extracted once at upload and stored, so the tab loads instantly.
+The **Metadata** tab on the asset edit page shows the technical metadata extracted from the file - dimensions, camera data, codec, duration, and so on, depending on the file type. This data is extracted once at upload and stored, so the tab loads instantly.
 
 > [!IMPORTANT]
-> Full metadata extraction needs **`exiftool`** on the server. Without it DAM falls back to PHP's basic EXIF reader, which covers images only — IPTC, XMP and audio ID3 tags are not read, and audio cover art never appears. Nothing in the UI explains the shortfall, so if the Metadata tab looks unexpectedly thin, check `exiftool -ver` first. See [Installation](./installation.md#optional-server-tools).
+> Full metadata extraction needs **`exiftool`** on the server. Without it DAM falls back to PHP's basic EXIF reader, which covers images only - IPTC, XMP and audio ID3 tags are not read, and audio cover art never appears. Nothing in the UI explains the shortfall, so if the Metadata tab looks unexpectedly thin, check `exiftool -ver` first. See [Installation](./installation.md#optional-server-tools).
 
 > [!NOTE]
 > The Metadata tab is permission-gated. A role needs **Embedded Meta Info** (`dam.asset.meta_data`) to see it.
@@ -156,7 +156,7 @@ The **Metadata** tab on the asset edit page shows the technical metadata extract
 
 Both the gallery and the asset edit page show the **full ancestor path** of the asset as a breadcrumb. Every segment is a link that jumps straight to that directory.
 
-The **previous / next** arrows on the asset edit page move between assets **within the same directory**, and the position counter (`3 of 48`) reflects that directory's scope — not the whole library.
+The **previous / next** arrows on the asset edit page move between assets **within the same directory**, and the position counter (`3 of 48`) reflects that directory's scope - not the whole library.
 
 ---
 
@@ -171,12 +171,12 @@ The **previous / next** arrows on the asset edit page move between assets **with
 > [!NOTE]
 > **Custom Download on an SVG** rasterises the vector first, which requires the PHP **`imagick`** extension. Without it, converting an SVG fails while other formats keep working.
 
-Each of these is separately permissioned — see [Setup](./setup.md).
+Each of these is separately permissioned - see [Setup](./setup.md).
 
 ---
 
 ## Related
 
-- [Image Editor](./image-editor.md) — cropping, adjusting, and replacing backgrounds
-- [Shared Links](./shared-links.md) — letting people outside UnoPim view an asset
-- [Artisan Commands](./commands.md) — thumbnail backfill
+- [Image Editor](./image-editor.md) - cropping, adjusting, and replacing backgrounds
+- [Shared Links](./shared-links.md) - letting people outside UnoPim view an asset
+- [Artisan Commands](./commands.md) - thumbnail backfill

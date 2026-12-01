@@ -1,6 +1,6 @@
 # Configuration
 
-DAM has a settings page at **DAM → Configuration** for changing how the media library behaves — without editing `.env` or redeploying.
+DAM has a settings page at **DAM → Configuration** for changing how the media library behaves - without editing `.env` or redeploying.
 
 ![DAM > Configuration page showing the Interface Settings and Directory Settings cards with their toggles](./assets/configuration/configuration-page.png)
 
@@ -15,14 +15,14 @@ Change what you need and click **Save changes**. You will see *"Configuration sa
 
 Nothing on this page is applied until you save it. As soon as you move a toggle, a bar appears along the bottom telling you how many fields you have changed:
 
-![Configuration page with the unsaved-changes bar showing "You have unsaved changes — 1 field modified", with Discard and Save changes buttons](./assets/configuration/unsaved-changes-bar.png)
+![Configuration page with the unsaved-changes bar showing "You have unsaved changes - 1 field modified", with Discard and Save changes buttons](./assets/configuration/unsaved-changes-bar.png)
 
 | Action | What it does |
 |---|---|
 | **Save changes** | Applies every pending toggle and clears the caches |
 | **Discard** | Puts every toggle back to the last saved state |
 
-If you try to leave with changes still pending, you are asked to confirm first, so a half-made change cannot be lost by accident. This covers both cases: clicking a link elsewhere in the admin — which no longer reloads the page, see [A Single-Page Experience](./index.md#a-single-page-experience) — and closing or reloading the tab outright.
+If you try to leave with changes still pending, you are asked to confirm first, so a half-made change cannot be lost by accident. This covers both cases: clicking a link elsewhere in the admin - which no longer reloads the page, see [A Single-Page Experience](./index.md#a-single-page-experience) - and closing or reloading the tab outright.
 
 ---
 
@@ -51,7 +51,7 @@ If you try to leave with changes still pending, you are asked to confirm first, 
 | Setting | Default | What it does |
 |---|---|---|
 | **Auto-tag assets with AI** | Off | Tags newly uploaded images automatically. |
-| **Platform** | Use default platform | The Magic AI platform used for tagging. Only active platforms whose provider supports images are listed. The field is disabled until one exists — add it under **Settings → Magic AI → Platforms**. |
+| **Platform** | Use default platform | The Magic AI platform used for tagging. Only active platforms whose provider supports images are listed. The field is disabled until one exists - add it under **Settings → Magic AI → Platforms**. |
 | **Model** | The platform's first compatible model | The model used for tagging. Only the selected platform's models that can read images are listed; generation-only models are left out. |
 | **Max tags** | `8` | Maximum tags suggested per image (1–20). |
 | **AI tagging rate limit** | `60` | Maximum AI tagging requests per minute (1–120). Lower it to match your AI provider's limit. |
@@ -76,7 +76,7 @@ The four Interface and Directory switches are interdependent, which is why some 
 > [!IMPORTANT]
 > **Show Directory Tree cannot be turned off while Explore View is off.** With no Explorer to browse in, the tree is the only way to navigate, so DAM forces it on, greys the toggle out, and shows the hint *"Always on while Explore View is disabled."* Turn Explore View on first if you want to hide the tree.
 
-Enabling a parent switches its child on as a convenience, not a constraint — you are free to switch the child back off afterwards and save.
+Enabling a parent switches its child on as a convenience, not a constraint - you are free to switch the child back off afterwards and save.
 
 ---
 
@@ -84,7 +84,7 @@ Enabling a parent switches its child on as a convenience, not a constraint — y
 
 Off by default, and that default is deliberate. With it on, the tree loads assets as well as folders, which is convenient on a small library and slow on a large one.
 
-When enabled, assets load **lazily** — DAM fetches directories in batches of **100** with a **Load more** control, and only pulls a directory's assets when you actually expand it. Even so, on libraries with tens of thousands of assets you will feel the difference. Leave it off unless you need it.
+When enabled, assets load **lazily** - DAM fetches directories in batches of **100** with a **Load more** control, and only pulls a directory's assets when you actually expand it. Even so, on libraries with tens of thousands of assets you will feel the difference. Leave it off unless you need it.
 
 ---
 
@@ -145,7 +145,7 @@ DAM_QUEUE_MEDIA=dam-media
 
 ### Asset bundle imports (env only)
 
-These bound what a ZIP uploaded to a product or category import may expand to — see [Importing an asset bundle](./import-assets.md#importing-an-asset-bundle-zip). The defaults are deliberately wide, because a bundle legitimately carries video and other large binaries; they are a guard against a malicious archive, not a limit on your assets.
+These bound what a ZIP uploaded to a product or category import may expand to - see [Importing an asset bundle](./import-assets.md#importing-an-asset-bundle-zip). The defaults are deliberately wide, because a bundle legitimately carries video and other large binaries; they are a guard against a malicious archive, not a limit on your assets.
 
 | Env var | Default | What it caps |
 |---|---|---|
@@ -177,8 +177,8 @@ php artisan config:clear
 
 ## Related
 
-- [Explorer View](./explorer.md) — what the Explorer toggle turns on
-- [Uploading Assets](./uploading-assets.md) — the upload behaviour these settings tune
-- [Importing Assets](./import-assets.md) — where the bundle limits apply
-- [AI Tagging](./ai-tagging.md) — what the AI Tagging settings drive
-- [Setup](./setup.md) — granting the Configuration permission
+- [Explorer View](./explorer.md) - what the Explorer toggle turns on
+- [Uploading Assets](./uploading-assets.md) - the upload behaviour these settings tune
+- [Importing Assets](./import-assets.md) - where the bundle limits apply
+- [AI Tagging](./ai-tagging.md) - what the AI Tagging settings drive
+- [Setup](./setup.md) - granting the Configuration permission

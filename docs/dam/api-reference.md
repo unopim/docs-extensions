@@ -54,7 +54,7 @@ https://yourdomain.com/api/v1/rest
 
 ## Endpoint Index
 
-### Assets — [full reference](./assets.md)
+### Assets - [full reference](./assets.md)
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -69,7 +69,7 @@ https://yourdomain.com/api/v1/rest
 | `GET` | `/assets/download/{id}` | Get a 10-minute download URL |
 | `DELETE` | `/assets/{id}` | Delete an asset (`409` if it is still linked to a product or category) |
 
-### Directories — [full reference](./directories.md)
+### Directories - [full reference](./directories.md)
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -79,7 +79,7 @@ https://yourdomain.com/api/v1/rest
 | `PUT` | `/directories/{id}` | Rename a directory |
 | `DELETE` | `/directories/{id}` | Delete a directory (queued) |
 
-### Comments — [full reference](./comments.md)
+### Comments - [full reference](./comments.md)
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -88,7 +88,7 @@ https://yourdomain.com/api/v1/rest
 | `PUT` | `/comments/{id}` | Edit your own comment |
 | `DELETE` | `/comments/{id}` | Delete your own comment |
 
-### Properties — [full reference](./property.md)
+### Properties - [full reference](./property.md)
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -97,7 +97,7 @@ https://yourdomain.com/api/v1/rest
 | `PATCH` | `/properties/{id}` | Update a property's name and value |
 | `DELETE` | `/properties/{id}` | Delete a property |
 
-### Tags — [full reference](./tag.md)
+### Tags - [full reference](./tag.md)
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -109,7 +109,7 @@ https://yourdomain.com/api/v1/rest
 | `POST` | `/tags/ai` | Queue AI tagging for up to 1,000 existing assets |
 | `DELETE` | `/tags/{id}` | Delete a tag from the vocabulary entirely |
 
-### Shares — [full reference](./shares.md)
+### Shares - [full reference](./shares.md)
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -121,7 +121,7 @@ https://yourdomain.com/api/v1/rest
 | `POST` | `/shares/{id}/reauthorize` | Turn a revoked link back on |
 | `DELETE` | `/shares/{id}` | Permanently delete a share |
 
-### Linked Resources — [full reference](./linked-resources.md)
+### Linked Resources - [full reference](./linked-resources.md)
 
 | Method | Endpoint | Purpose |
 |---|---|---|

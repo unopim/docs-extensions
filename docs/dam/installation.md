@@ -28,7 +28,7 @@ Choose the method that best fits your project setup.
 
 ### Optional server tools
 
-DAM leans on four command-line tools. All are optional — DAM runs without them — but each one silently disables a feature if it is missing, so installing them up front saves a lot of confusion later (and a [thumbnail backfill](./commands.md#dambackfill-thumbnails)).
+DAM leans on four command-line tools. All are optional - DAM runs without them - but each one silently disables a feature if it is missing, so installing them up front saves a lot of confusion later (and a [thumbnail backfill](./commands.md#dambackfill-thumbnails)).
 
 ```bash
 # Debian / Ubuntu
@@ -49,9 +49,9 @@ brew install ffmpeg poppler exiftool imagemagick
 | `imagick` (PHP ext.) | Rasterising SVGs for **Custom Download** | Downloading an SVG as JPG/PNG/WebP fails |
 
 > [!IMPORTANT]
-> `exiftool` is the one people miss. Without it the Metadata tab still loads — it just quietly shows far less, with nothing in the UI explaining why. If metadata looks thin, check `exiftool -ver` on the server before anything else.
+> `exiftool` is the one people miss. Without it the Metadata tab still loads - it just quietly shows far less, with nothing in the UI explaining why. If metadata looks thin, check `exiftool -ver` on the server before anything else.
 
-If you run UnoPim in Docker, add the same packages to the `apt-get install` line in **both** `dockerfiles/fpm.Dockerfile` and `dockerfiles/q.Dockerfile` — the queue worker needs them too, since thumbnail and metadata jobs run there.
+If you run UnoPim in Docker, add the same packages to the `apt-get install` line in **both** `dockerfiles/fpm.Dockerfile` and `dockerfiles/q.Dockerfile` - the queue worker needs them too, since thumbnail and metadata jobs run there.
 
 ---
 
@@ -89,7 +89,7 @@ The installer is interactive and asks two questions:
 
 | Prompt | Default | What to answer |
 |---|---|---|
-| *Run the migrations now?* | Yes | Say **yes** — DAM cannot work without its tables. |
+| *Run the migrations now?* | Yes | Say **yes** - DAM cannot work without its tables. |
 | *Seed demo data?* | No | Say **yes** on an evaluation or development install to get a pre-populated library (Accessories, Audio and Video, Clothes, Documents). Say **no** on production. |
 
 You can seed the demo data later at any time with [`php artisan dam:demo-data`](./commands.md#damdemo-data).
@@ -218,9 +218,9 @@ sudo service supervisor restart
 
 ## Next Steps
 
-1. [**Set up permissions**](./setup.md) — create roles and grant DAM permissions, and create the Asset attribute and category field.
-2. [**Scope roles to directories**](./directory-permissions.md) — restrict a role to specific folders, if you need to.
-3. [**Review the configuration**](./configuration.md) — directory tree behaviour, Explorer view, upload tuning.
+1. [**Set up permissions**](./setup.md) - create roles and grant DAM permissions, and create the Asset attribute and category field.
+2. [**Scope roles to directories**](./directory-permissions.md) - restrict a role to specific folders, if you need to.
+3. [**Review the configuration**](./configuration.md) - directory tree behaviour, Explorer view, upload tuning.
 
 ---
 
