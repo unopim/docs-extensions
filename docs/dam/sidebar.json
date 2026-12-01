@@ -6,7 +6,8 @@
       { "text": "Installation", "link": "/dam/installation" },
       { "text": "Upgrading DAM", "link": "/dam/upgrading" },
       { "text": "Setup DAM", "link": "/dam/setup" },
-      { "text": "Configuration", "link": "/dam/configuration" }
+      { "text": "Configuration", "link": "/dam/configuration" },
+      { "text": "Dashboard Widgets", "link": "/dam/dashboard" }
     ]
   },
 
@@ -18,6 +19,7 @@
       { "text": "Previewing Assets", "link": "/dam/asset-preview" },
       { "text": "Image Editor", "link": "/dam/image-editor" },
       { "text": "Managing Tags", "link": "/dam/tags" },
+      { "text": "AI Tagging", "link": "/dam/ai-tagging" },
       { "text": "Explorer View", "link": "/dam/explorer" },
       { "text": "Background Operations", "link": "/dam/background-operations" }
     ]
@@ -43,9 +45,18 @@
   {
     "text": "Import, Export & Migration",
     "items": [
+      { "text": "Importing Assets", "link": "/dam/asset-import" },
+      { "text": "Exporting Assets", "link": "/dam/asset-export" },
       { "text": "Importing Products & Categories with Assets", "link": "/dam/import-assets" },
       { "text": "Exporting Assets with Product & Categories", "link": "/dam/export-assets" },
       { "text": "DAM Asset Migration to AWS S3", "link": "/dam/dam-asset-migration-to-aws-s3" }
+    ]
+  },
+
+  {
+    "text": "Integrations",
+    "items": [
+      { "text": "Asset Webhooks", "link": "/dam/webhooks" }
     ]
   },
 

@@ -21,7 +21,7 @@ Any product attribute of type **Asset** (see [Setup](./setup.md#create-product-a
 
 5. Repeat for the other rows, then save the spreadsheet.
 
-The picker is the same one used on the product edit page — with the directory tree, directory search, and filters — and it honours your [directory permissions](./directory-permissions.md), so you can only select assets from directories your role can reach.
+The picker is the same one used on the product edit page - with the directory tree, directory search, and filters - and it honours your [directory permissions](./directory-permissions.md), so you can only select assets from directories your role can reach.
 
 The same asset-picker cell is available for **category fields** of type Asset.
 
@@ -34,12 +34,12 @@ You can drag an asset from the picker directly onto the target cell instead of c
 ---
 
 > [!NOTE]
-> This is bulk editing of **asset attributes on products**. It is not a bulk editor for the DAM assets themselves — DAM's own asset gallery has two mass actions, **Assign Tags** and **Delete**. To change many assets' tags at once, see [Managing Tags](./tags.md#mass-assigning-from-the-gallery).
+> This is bulk editing of **asset attributes on products**. It is not a bulk editor for the DAM assets themselves - DAM's own asset gallery has two mass actions, **Assign Tags** and **Delete**. To change many assets' tags at once, see [Managing Tags](./tags.md#mass-assigning-from-the-gallery).
 
 ---
 
 ## Related
 
-- [Setup](./setup.md) — creating an Asset attribute and a category asset field
-- [Asset Products](./asset-products.md) — assigning assets to a single product
-- [Managing Tags](./tags.md) — mass actions on DAM assets
+- [Setup](./setup.md) - creating an Asset attribute and a category asset field
+- [Asset Products](./asset-products.md) - assigning assets to a single product
+- [Managing Tags](./tags.md) - mass actions on DAM assets

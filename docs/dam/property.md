@@ -2,7 +2,7 @@
 
 Comprehensive guide for managing properties via API
 
-Properties are the localised key/value metadata you attach to an asset — a description, a usage right, a photographer credit — stored per locale.
+Properties are the localised key/value metadata you attach to an asset - a description, a usage right, a photographer credit - stored per locale.
 
 ---
 
@@ -119,4 +119,4 @@ No request body is required.
 ---
 
 > [!NOTE]
-> Every property endpoint is scoped by [directory permissions](./directory-permissions.md) — you can only read or write properties on assets you can reach.
+> Every property endpoint is scoped by [directory permissions](./directory-permissions.md) - you can only read or write properties on assets you can reach.

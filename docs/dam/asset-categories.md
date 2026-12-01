@@ -1,10 +1,10 @@
 # Adding Assets to a Category
 
-Just like products, you can attach digital assets directly to your categories in UnoPim. This is useful for keeping category-level visuals — like banner images or icons — organised and exportable alongside your catalog structure.
+Just like products, you can attach digital assets directly to your categories in UnoPim. This is useful for keeping category-level visuals - like banner images or icons - organised and exportable alongside your catalog structure.
 
 ---
 
-## Step 1 — Open the Category
+## Step 1 - Open the Category
 
 Navigate to the category you want to add assets to. In the category edit screen, scroll down to the **Category Asset Media** field.
 
@@ -14,7 +14,7 @@ Navigate to the category you want to add assets to. In the category edit screen,
 
 ---
 
-## Step 2 — Add Assets
+## Step 2 - Add Assets
 
 Click the **Add Assets** button. The asset picker will open, showing all the assets available across your directories.
 
@@ -29,7 +29,7 @@ Once you've made your selection, click **Assign**. All selected assets will be l
 
 ---
 
-## Step 3 — Manage Assigned Assets
+## Step 3 - Manage Assigned Assets
 
 Hover over any assigned asset thumbnail to see three options:
 
@@ -43,7 +43,7 @@ Hover over any assigned asset thumbnail to see three options:
 
 ---
 
-## Step 4 — Save the Category
+## Step 4 - Save the Category
 
 Click **Save** once you're done. The assets are now attached to the category and will be included when you export it.
 
@@ -51,6 +51,6 @@ Click **Save** once you're done. The assets are now attached to the category and
 
 ---
 
-> **Note:** Once an asset is assigned to a product or category, it will appear in the **Linked Resources** tab of that asset — giving you a clear view of everywhere the asset is being used across your catalog.
+> **Note:** Once an asset is assigned to a product or category, it will appear in the **Linked Resources** tab of that asset - giving you a clear view of everywhere the asset is being used across your catalog.
 
 ![Linked Resources](./assets/category-asset/linked.png)

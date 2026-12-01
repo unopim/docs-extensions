@@ -11,11 +11,14 @@ There are two ways to do it, and the difference is whether the asset **files** t
 
 The ZIP bundle is the newer of the two and is what an export with **With Media** produces, so the round trip works without you rearranging anything.
 
+> [!TIP]
+> To load files into the asset library itself - with folders, tags and properties, and no products involved - use the **Assets** import type instead. See [Importing Assets](./asset-import.md).
+
 ---
 
 ## How Asset Columns Work
 
-An asset attribute column holds the asset's **storage path** — not its ID, and not its file name.
+An asset attribute column holds the asset's **storage path** - not its ID, and not its file name.
 
 ```csv
 sku,type,family,name,product_image
@@ -35,7 +38,7 @@ APP-LINEN-SHIRT,simple,default,Linen Shirt,"assets/Root/Product Photography/Appa
 The same applies to category imports and their asset fields.
 
 > [!TIP]
-> Do not hand-type these paths. Run an export first and edit the file it produces — the export writes exactly the format the import expects.
+> Do not hand-type these paths. Run an export first and edit the file it produces - the export writes exactly the format the import expects.
 
 ---
 
@@ -44,13 +47,13 @@ The same applies to category imports and their asset fields.
 This is the original behaviour, and it is still the right choice when the files are already in the library.
 
 > [!IMPORTANT]
-> **A plain CSV or XLSX import uploads nothing.** It only links assets that already exist in DAM. Upload your files first — see [Uploading Assets](./uploading-assets.md) — then run the import to attach them.
+> **A plain CSV or XLSX import uploads nothing.** It only links assets that already exist in DAM. Upload your files first - see [Uploading Assets](./uploading-assets.md) - then run the import to attach them.
 
 ---
 
 ## Importing an Asset Bundle (ZIP)
 
-Upload the ZIP an export produced and DAM will unpack it, put the files into the library, and then link them to your records — in one job.
+Upload the ZIP an export produced and DAM will unpack it, put the files into the library, and then link them to your records - in one job.
 
 ### What the archive must look like
 
@@ -67,7 +70,7 @@ products-with-assets.zip
                 └── apparel-rain-shell.webp
 ```
 
-An archive zipped from a *folder* rather than from the folder's *contents* also works — DAM looks one level down for the `assets/` tree before giving up.
+An archive zipped from a *folder* rather than from the folder's *contents* also works - DAM looks one level down for the `assets/` tree before giving up.
 
 Only one data file is needed; DAM takes the first `.csv`, `.xlsx`, or `.xls` it finds at the archive root. If there is none, the job fails with *"The archive contains no CSV or Excel file to import."*
 
@@ -78,7 +81,7 @@ Go to **Data Transfer → Imports → Create Import**, choose **Products** or **
 ![Create Import form with type Products and a products-with-assets.zip bundle attached](./assets/import-assets/import-zip-bundle-form.png)
 
 > [!NOTE]
-> The hint under the file field still reads *"Allowed file types (CSV, XLSX, XLS)"*. With DAM installed, `.zip` is accepted as well for the **Products** and **Categories** import types — the label simply has not caught up.
+> The hint under the file field still reads *"Allowed file types (CSV, XLSX, XLS)"*. With DAM installed, `.zip` is accepted as well for the **Products** and **Categories** import types - the label simply has not caught up.
 
 Save the profile, and the archive is stored against it ready to run.
 
@@ -90,7 +93,7 @@ Save the profile, and the archive is stored against it ready to run.
 2. Every file under `assets/` is brought into the library:
    - **Missing folders are created** to match the paths in the archive.
    - **A path that is new** becomes a new asset, and its thumbnail and metadata are queued.
-   - **A path that already exists** is treated as *the same asset*. If the file differs it becomes a new revision — the asset keeps its ID, its comments, its tags, and everything linked to it, and only the file behind it changes. If the file is byte-for-byte identical, nothing is touched and no thumbnails are re-rendered.
+   - **A path that already exists** is treated as *the same asset*. If the file differs it becomes a new revision - the asset keeps its ID, its comments, its tags, and everything linked to it, and only the file behind it changes. If the file is byte-for-byte identical, nothing is touched and no thumbnails are re-rendered.
 3. The data file is imported, and each asset path in it resolves to the asset that was just ingested.
 4. The working folder is discarded when the job completes or is cancelled.
 
@@ -99,7 +102,7 @@ Save the profile, and the archive is stored against it ready to run.
 
 ### Blocked files
 
-The same upload rules apply inside a bundle as at the upload boundary — executable and script files are rejected rather than ingested. See [Blocked file types](./uploading-assets.md#blocked-file-types).
+The same upload rules apply inside a bundle as at the upload boundary - executable and script files are rejected rather than ingested. See [Blocked file types](./uploading-assets.md#blocked-file-types).
 
 ### Archive safety limits
 
@@ -112,28 +115,28 @@ A bundle legitimately carries video and other large binaries, so the limits are 
 | `DAM_IMPORT_BUNDLE_MAX_ENTRIES` | `50000` | How many files the archive may contain |
 | `DAM_IMPORT_BUNDLE_MAX_COMPRESSION_RATIO` | `200` | How far one entry may expand before it is treated as a zip bomb |
 
-Exceed one and the job stops with a message naming the limit — for example *"The archive expands to more than 5120 MB."* Raise them in `.env` and run `php artisan config:clear`.
+Exceed one and the job stops with a message naming the limit - for example *"The archive expands to more than 5120 MB."* Raise them in `.env` and run `php artisan config:clear`.
 
 ---
 
 ## Step by Step
 
-### Step 1 — Go to Imports
+### Step 1 - Go to Imports
 
 From the left sidebar, navigate to **Data Transfer → Imports**. Click **Create Import**.
 
-### Step 2 — Fill in the Import Profile
+### Step 2 - Fill in the Import Profile
 
 | Field | What to enter |
 |---|---|
 | **Code** | A unique identifier, e.g. `dam-product-import` |
 | **Type** | Products or Categories, matching your file |
-| **File** | The CSV or XLSX — or the ZIP bundle |
+| **File** | The CSV or XLSX - or the ZIP bundle |
 | **Channel / Locale / Currency** | The scope the values apply to |
 
 Click **Save** to create the profile.
 
-### Step 3 — Validate and Run
+### Step 3 - Validate and Run
 
 Run **Validate** first. UnoPim checks the file structure and reports errors before anything is written.
 
@@ -142,11 +145,11 @@ Once validation passes, click **Import Now**. Progress is shown live, and the st
 > [!IMPORTANT]
 > A queue worker must be running. Bundle extraction, asset ingestion, and thumbnail generation all happen on the queue.
 
-### Step 4 — Verify the Links
+### Step 4 - Verify the Links
 
 Open one of the imported products and check the **Media** attribute group. The assets should be attached and previewable.
 
-You can also confirm from the other direction: open the asset in DAM and check its [Linked Resources](./linked-resources.md) tab — the product or category you just imported should be listed there.
+You can also confirm from the other direction: open the asset in DAM and check its [Linked Resources](./linked-resources.md) tab - the product or category you just imported should be listed there.
 
 ---
 
@@ -156,7 +159,7 @@ An asset path that matches nothing in the library is **reported in the job's err
 
 > No asset was found at path "…". The value was left unset.
 
-The row still imports and the product is still created or updated — only that asset is not attached. Each unresolved path is reported once, however many rows reference it.
+The row still imports and the product is still created or updated - only that asset is not attached. Each unresolved path is reported once, however many rows reference it.
 
 If **every** path in a column fails to resolve, the asset attribute is left **untouched** rather than cleared, so a bad import cannot wipe media you already had.
 
@@ -168,7 +171,7 @@ So if products import successfully but come out with no media, open the error re
 | The path is missing the `Root/` segment | Paths read `assets/Root/…`, not `assets/…` |
 | The path has a typo, or a leading `/` | Match the path exactly as the export writes it |
 | The file was uploaded to a different folder | Compare against a fresh export of a known-good record |
-| The file name was auto-renamed on upload to avoid a clash | Check the real name in DAM — a duplicate upload becomes `file(1).jpg` |
+| The file name was auto-renamed on upload to avoid a clash | Check the real name in DAM - a duplicate upload becomes `file(1).jpg` |
 
 > [!TIP]
 > Test on a two-row file before importing thousands. Check that one product comes out with its media attached, then scale up.
@@ -187,16 +190,16 @@ Check the comma separated assets file path after export.
 
 ![Exported CSV opened in a spreadsheet, showing an asset column filled with storage paths](./assets/import-assets/exported-csv-asset-paths.png)
 
-1. Run an export of the products or categories you want to change — see [Exporting Assets](./export-assets.md). Turn **With Media** on if the target instance does not have the files.
+1. Run an export of the products or categories you want to change - see [Exporting Assets](./export-assets.md). Turn **With Media** on if the target instance does not have the files.
 2. Open the exported file and edit the asset columns.
-3. Import it — the data file on its own, or the whole ZIP.
+3. Import it - the data file on its own, or the whole ZIP.
 
 ---
 
 ## Related
 
-- [Exporting Assets with Products & Categories](./export-assets.md) — the other half of the round trip
-- [Uploading Assets](./uploading-assets.md) — getting files into the library first
-- [Asset Products](./asset-products.md) — assigning assets by hand
-- [Linked Resources](./linked-resources.md) — verifying what an asset is attached to
-- [Configuration](./configuration.md#asset-bundle-imports-env-only) — tuning the bundle limits
+- [Exporting Assets with Products & Categories](./export-assets.md) - the other half of the round trip
+- [Uploading Assets](./uploading-assets.md) - getting files into the library first
+- [Asset Products](./asset-products.md) - assigning assets by hand
+- [Linked Resources](./linked-resources.md) - verifying what an asset is attached to
+- [Configuration](./configuration.md#asset-bundle-imports-env-only) - tuning the bundle limits

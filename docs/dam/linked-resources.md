@@ -2,7 +2,7 @@
 
 Comprehensive guide for managing linked resources via API
 
-A linked resource is the record that ties an asset to a product or a category — created whenever you assign an asset to either. See [Asset Products](./asset-products.md) and [Asset Categories](./asset-categories.md) for how those links are made in the admin panel.
+A linked resource is the record that ties an asset to a product or a category - created whenever you assign an asset to either. See [Asset Products](./asset-products.md) and [Asset Categories](./asset-categories.md) for how those links are made in the admin panel.
 
 ---
 
@@ -47,6 +47,6 @@ Authorization: Bearer {{token}}
 | `related_field` | The attribute the asset is attached to |
 
 > [!NOTE]
-> The ID in the URL is the **linked-resource record ID**, not an asset ID. To list every resource attached to a given asset, call [`GET /assets/{id}`](./assets.md#get-get-asset-by-id) — the response includes a `resources` array.
+> The ID in the URL is the **linked-resource record ID**, not an asset ID. To list every resource attached to a given asset, call [`GET /assets/{id}`](./assets.md#get-get-asset-by-id) - the response includes a `resources` array.
 
 Returns `404` if no linked-resource record with that ID exists.

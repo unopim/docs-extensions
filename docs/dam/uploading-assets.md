@@ -1,19 +1,19 @@
 # Uploading Assets
 
-UnoPim DAM gives you several ways to get files into your library — the **+ New** menu, drag-and-drop, and full folder upload that recreates your folder structure inside the DAM.
+UnoPim DAM gives you several ways to get files into your library - the **+ New** menu, drag-and-drop, and full folder upload that recreates your folder structure inside the DAM.
 
 ---
 
 ## The + New Button
 
-Everything you can add to the library starts from the **+ New** button at the top right of the asset gallery. There is no separate upload button — clicking **+ New** opens a short menu:
+Everything you can add to the library starts from the **+ New** button at the top right of the asset gallery. There is no separate upload button - clicking **+ New** opens a short menu:
 
 ![The + New button on the DAM asset gallery, with its menu open showing Upload Files, Upload Folder and Add Directory](./assets/uploading-assets/new-button-menu.png)
 
 | Menu item | What it does |
 |---|---|
 | **Upload Files** | Opens the file picker. Choose one or more files; they upload into the directory you are currently viewing. |
-| **Upload Folder** | Opens the folder picker. DAM uploads the whole folder tree and recreates its structure — see [Folder Upload](#folder-upload). |
+| **Upload Folder** | Opens the folder picker. DAM uploads the whole folder tree and recreates its structure - see [Folder Upload](#folder-upload). |
 | **Add Directory** | Creates a new subfolder in the current directory. |
 
 > [!NOTE]
@@ -43,7 +43,7 @@ The right-click routes are handy when you want to drop files into a folder you c
 Instead of uploading files one directory at a time, you can upload a whole folder and let DAM rebuild the hierarchy for you.
 
 1. Navigate to the directory you want to upload into.
-2. Click **+ New → Upload Folder** — or right-click the directory in the tree and choose **Upload Folder**, or simply drag a folder from your desktop onto the gallery.
+2. Click **+ New → Upload Folder** - or right-click the directory in the tree and choose **Upload Folder**, or simply drag a folder from your desktop onto the gallery.
 3. Select the folder. DAM recreates every subfolder underneath the target directory and uploads the files into the matching folders.
 
 Folders that already exist are reused rather than duplicated, so re-uploading the same tree will not create `Images (1)`, `Images (2)`, and so on.
@@ -57,7 +57,7 @@ If some files in the folder are rejected (see [Blocked file types](#blocked-file
 > - *"Folder upload requires a secure connection (HTTPS)."*
 > - *"Empty folders will not be created without a secure connection (HTTPS). Files will still be uploaded."*
 
-Newly created subfolders are granted to your role automatically, so they are usable straight away — no page reload needed.
+Newly created subfolders are granted to your role automatically, so they are usable straight away - no page reload needed.
 
 ---
 
@@ -69,7 +69,7 @@ While an upload is running, the **+ New** button itself becomes the status indic
 - The button is **greyed out and unclickable**, so you cannot start a second upload on top of the first.
 - A **Cancel** button appears next to it.
 
-The button also locks while a background directory operation is in progress — see [Background Operations](./background-operations.md).
+The button also locks while a background directory operation is in progress - see [Background Operations](./background-operations.md).
 
 Once the upload finishes, the button reverts to **+ New** and you see *"Upload complete"*.
 
@@ -81,12 +81,12 @@ The panel gives you four controls:
 
 | Control | When it appears | What happens |
 |---|---|---|
-| **Pause** | While files are still transferring | Stops sending new files. *"Upload paused. Existing assets are untouched — resume anytime."* |
+| **Pause** | While files are still transferring | Stops sending new files. *"Upload paused. Existing assets are untouched - resume anytime."* |
 | **Resume** | While the upload is paused | Re-queues every batch that had not finished. *"Upload resumed."* |
 | **Cancel** | While work is outstanding, or while paused | Stops the upload. *"Upload cancelled. Already-uploaded assets were kept."* |
 | **Retry** | When a file failed and nothing else is running | Re-queues the failed files. *"Retrying the failed uploads in the background."* |
 
-Already-uploaded files are always kept — pausing or cancelling never rolls back assets that already made it into the library.
+Already-uploaded files are always kept - pausing or cancelling never rolls back assets that already made it into the library.
 
 > [!NOTE]
 > Uploads are processed by the queue. Make sure a queue worker is running (`php artisan queue:work`), otherwise files will sit pending. See [Installation](./installation.md).
@@ -95,17 +95,17 @@ Already-uploaded files are always kept — pausing or cancelling never rolls bac
 
 If you navigate away while an upload is running, DAM warns you first:
 
-> **Upload in Progress** — Leaving this page will cancel the active upload. *(Leave / Stay)*
+> **Upload in Progress** - Leaving this page will cancel the active upload. *(Leave / Stay)*
 
 ### Resuming after a refresh
 
-DAM can pick an interrupted upload back up after a browser refresh. This is controlled by environment variables — see [Configuration](./configuration.md#upload-tuning-env-only). Very large batches cannot be stashed for auto-resume and will show *"Batch too large to auto-resume after refresh"*.
+DAM can pick an interrupted upload back up after a browser refresh. This is controlled by environment variables - see [Configuration](./configuration.md#upload-tuning-env-only). Very large batches cannot be stashed for auto-resume and will show *"Batch too large to auto-resume after refresh"*.
 
 ---
 
 ## Maximum File Size
 
-DAM does not impose its own size limit. The maximum upload size is whatever your **PHP configuration** allows — specifically the lower of `upload_max_filesize` and `post_max_size` in your `php.ini`.
+DAM does not impose its own size limit. The maximum upload size is whatever your **PHP configuration** allows - specifically the lower of `upload_max_filesize` and `post_max_size` in your `php.ini`.
 
 If a file exceeds it, the upload is rejected with a clear message:
 
@@ -122,7 +122,7 @@ post_max_size = 256M
 
 ## Blocked File Types
 
-For security, DAM refuses to store files that could be executed by the server or run script in your browser. There is **no allowlist** — anything not blocked below is accepted (images, PDF, CSV, XLSX, DOCX, audio, video, and so on).
+For security, DAM refuses to store files that could be executed by the server or run script in your browser. There is **no allowlist** - anything not blocked below is accepted (images, PDF, CSV, XLSX, DOCX, audio, video, and so on).
 
 **Blocked extensions:**
 
@@ -157,6 +157,6 @@ Uploading a file with the same name into the same directory overwrites the exist
 
 ## Related
 
-- [Directory & Asset Management](./directory-and-asset-management.md) — organising what you have uploaded
-- [Directory Permissions](./directory-permissions.md) — controlling who can upload where
-- [Configuration](./configuration.md) — upload concurrency and resume settings
+- [Directory & Asset Management](./directory-and-asset-management.md) - organising what you have uploaded
+- [Directory Permissions](./directory-permissions.md) - controlling who can upload where
+- [Configuration](./configuration.md) - upload concurrency and resume settings

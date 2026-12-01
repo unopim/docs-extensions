@@ -26,7 +26,7 @@ If your DAM installation also uses the **UnoPim AWS Integration**, you can migra
 
 ### A Single-Page Experience
 
-From **UnoPim 3.0** onward the admin — DAM included — behaves like a single-page application. Clicking a link no longer reloads the browser; UnoPim fetches the next page over AJAX and swaps it in place.
+From **UnoPim 3.0** onward the admin - DAM included - behaves like a single-page application. Clicking a link no longer reloads the browser; UnoPim fetches the next page over AJAX and swaps it in place.
 
 In practice that means:
 
@@ -41,7 +41,7 @@ This matters most in DAM, where you move between folders, assets, and the edit s
 > If a page ever fails to load over AJAX, UnoPim falls back to a normal full-page load rather than leaving you stuck. Downloads, external links, and links opened in a new tab always bypass it.
 
 > [!IMPORTANT]
-> **An upload in progress still stops you leaving.** If you click a link while files are uploading, DAM asks whether to stay or leave. Choosing **Leave** abandons the upload — navigating away does not carry it with you. Wait for the transfer to finish, or see [Background Operations](./background-operations.md).
+> **An upload in progress still stops you leaving.** If you click a link while files are uploading, DAM asks whether to stay or leave. Choosing **Leave** abandons the upload - navigating away does not carry it with you. Wait for the transfer to finish, or see [Background Operations](./background-operations.md).
 
 ### Key Features
 
@@ -51,14 +51,18 @@ This matters most in DAM, where you move between folders, assets, and the edit s
 | [Explorer view](./explorer.md) | An optional file-manager UI with tabs, grid/list views, bookmarks, clipboard copy-paste, and bulk move/copy |
 | [Uploading](./uploading-assets.md) | Drag-and-drop, whole-folder upload, and background uploads you can pause, resume, cancel, and retry |
 | [Previews](./asset-preview.md) | Zoomable images, custom video and audio players, in-browser PDF viewing, and real thumbnails for PDFs and videos |
-| [Image editor](./image-editor.md) | Crop, adjust, rotate, filter, and replace backgrounds — including AI-generated backgrounds |
+| [Image editor](./image-editor.md) | Crop, adjust, rotate, filter, and replace backgrounds - including AI-generated backgrounds |
 | [Shared links](./shared-links.md) | Send an asset or a whole folder to someone outside UnoPim with an expiring, revocable link |
 | [Directory permissions](./directory-permissions.md) | Scope a role to specific folders, enforced across the UI and the REST API |
 | [Tags](./tags.md) | A tag management page, plus tagging and recursive mass-tagging from the gallery |
+| [AI tagging](./ai-tagging.md) | Auto-tag images on upload, or generate tags for existing assets from the edit page, a mass action, the Explorer, or the API |
 | [Product bulk edit](./product-bulk-edit.md) | Set asset attributes on many products at once from the bulk-edit spreadsheet |
-| [Import & export](./import-assets.md) | Assign assets to products and categories in bulk from a CSV, and export them bundled together |
-| [Asset bundles](./import-assets.md#importing-an-asset-bundle-zip) | Export a catalogue *with its asset files*, then import that same ZIP into another instance — folders and assets are recreated for you |
-| [REST API](./api-reference.md) | Full API coverage for assets, directories, tags, properties, comments, shares, and linked resources |
+| [Asset import](./asset-import.md) & [export](./asset-export.md) | Bulk-load the library - files, folders, tags and properties - from CSV/XLSX or a ZIP, and export it back out, as tracked Data Transfer jobs |
+| [Product & category import/export](./import-assets.md) | Assign assets to products and categories in bulk from a CSV, and export them bundled together |
+| [Asset bundles](./import-assets.md#importing-an-asset-bundle-zip) | Export a catalogue *with its asset files*, then import that same ZIP into another instance - folders and assets are recreated for you |
+| [Asset webhooks](./webhooks.md) | `asset.created` and `asset.updated` events for UnoPim Webhooks - signed, logged, and retried on failure |
+| [Dashboard widgets](./dashboard.md) | Library totals, storage used, and assets by type on the UnoPim dashboard |
+| [REST API](./api-reference.md) | Full API coverage for assets, directories, tags (including AI tagging), properties, comments, shares, and linked resources |
 
 ### Supported File Types
 
@@ -89,7 +93,7 @@ Executable and script files (`.php`, `.js`, `.exe`, `.html`, and similar) are bl
 | `exiftool` | Full embedded metadata (EXIF, IPTC, XMP, ID3) and audio cover art |
 | `imagick` (PHP ext.) | Converting SVGs on Custom Download |
 
-Without these, videos and PDFs fall back to generic file-type icons, the Metadata tab shows much less, and SVG conversion is unavailable — everything else works normally. See [Installation](./installation.md#optional-server-tools) for install commands.
+Without these, videos and PDFs fall back to generic file-type icons, the Metadata tab shows much less, and SVG conversion is unavailable - everything else works normally. See [Installation](./installation.md#optional-server-tools) for install commands.
 
 > [!IMPORTANT]
-> **DAM v3.x requires UnoPim v3.0.** It will not run on UnoPim 2.x or 1.x. If you are still on UnoPim 2.1.x, upgrade UnoPim first, then upgrade DAM — see [Upgrading DAM](./upgrading.md#upgrading-to-dam-30).
+> **DAM v3.x requires UnoPim v3.0.** It will not run on UnoPim 2.x or 1.x. If you are still on UnoPim 2.1.x, upgrade UnoPim first, then upgrade DAM - see [Upgrading DAM](./upgrading.md#upgrading-to-dam-30).

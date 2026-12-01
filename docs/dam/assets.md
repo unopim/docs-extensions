@@ -48,7 +48,7 @@ GET {{url}}/api/v1/rest/assets?filters={"file_type":[{"operator":"=","value":"im
 | `file_type` | Exact | `image`, `video`, `document`, `audio` |
 | `mime_type` | Always partial | `image/` matches every image type |
 | `extension` | Always partial | `pdf` |
-| `file_name` | Operator honoured — `=`, `LIKE` | `hero-banner` |
+| `file_name` | Operator honoured - `=`, `LIKE` | `hero-banner` |
 | `code` | Always partial, against the **file name** | `hero` |
 | `file_size` | `=`, `<`, `>`, `<=`, `>=` | `1048576` (bytes) |
 | `created_at` | Exact date, or a `from`/`to` range | `2026-01-01` |
@@ -74,18 +74,18 @@ Assets created on one specific date:
 GET {{url}}/api/v1/rest/assets?filters={"created_at":[{"operator":"=","value":"2026-07-01"}]}
 ```
 
-Assets created within a date range — add `from` and `to` alongside the operator:
+Assets created within a date range - add `from` and `to` alongside the operator:
 ```
 GET {{url}}/api/v1/rest/assets?filters={"created_at":[{"operator":"=","from":"2026-07-01","to":"2026-07-31"}]}
 ```
 
-Combine fields — every video larger than 5 MB:
+Combine fields - every video larger than 5 MB:
 ```
 GET {{url}}/api/v1/rest/assets?filters={"file_type":[{"operator":"=","value":"video"}],"file_size":[{"operator":">","value":5242880}]}
 ```
 
 > [!NOTE]
-> Date filters match a **whole day**, not a moment. `>=` and `<=` are not applied to `created_at` or `updated_at` — use the `from`/`to` range above for an open or closed window.
+> Date filters match a **whole day**, not a moment. `>=` and `<=` are not applied to `created_at` or `updated_at` - use the `from`/`to` range above for an open or closed window.
 
 ---
 
@@ -104,7 +104,7 @@ Accept: application/json
 Authorization: Bearer {{token}}
 ```
 
-The response bundles the asset record together with its `tags`, `property` (custom properties), `comments`, `resources` (linked products and categories) and — for images — `embeddedMetaInfo`.
+The response bundles the asset record together with its `tags`, `property` (custom properties), `comments`, `resources` (linked products and categories) and - for images - `embeddedMetaInfo`.
 
 ---
 
@@ -146,19 +146,38 @@ Authorization: Bearer {{token}}
 
 ---
 
-## PUT - Get Asset Edit Data
+## GET - Get Asset Edit Data
 
-Return everything the asset edit screen needs in one call — the asset with a full-size preview URL, its comments newest-first, and the complete tag vocabulary you can pick from.
+Return everything the asset edit screen needs in one call - the asset with a full-size preview URL, its comments newest-first, and the complete tag vocabulary you can pick from.
 
 **Endpoint:**
 ```
-PUT {{url}}/api/v1/rest/assets/edit/390
+GET {{url}}/api/v1/rest/assets/edit/390
 ```
 
 **Headers:**
 ```
 Accept: application/json
 Authorization: Bearer {{token}}
+```
+
+> [!NOTE]
+> `GET` only: `PUT` returns `405`. To save changes, use [`PUT /assets/{id}`](#put-update-asset).
+
+---
+
+## GET - Asset Tags
+
+Return an asset's tags and whether [AI tagging](./ai-tagging.md) is still running. Scope: `api.dam.assets.tags`.
+
+**Endpoint:**
+```
+GET {{url}}/api/v1/rest/assets/412/tags
+```
+
+**Response:**
+```json
+{ "success": true, "ai_tagging_pending": false, "data": [{ "id": 3, "name": "sale" }, { "id": 9, "name": "summer" }] }
 ```
 
 ---
@@ -179,7 +198,7 @@ Authorization: Bearer {{token}}
 ```
 
 **Body (Form Data):**
-- `files[]` - Asset file(s) to upload — repeat the key to send several in one request
+- `files[]` - Asset file(s) to upload - repeat the key to send several in one request
 - `directory_id` - Directory ID the files land in (value: 1)
 
 **Returns** `201` when every file was stored, or `422` with an `errors` array listing the files that were rejected. Successfully stored files are still returned under `files`, so a partial upload is never silently lost.
@@ -198,7 +217,9 @@ Instead of binaries you can pass `files` as a **comma-separated list of public U
 ```
 
 > [!IMPORTANT]
-> Remote URLs are guarded against SSRF. Only `http` and `https` are accepted, and every IP the host resolves to must be a public address — loopback, link-local (including the cloud metadata endpoint `169.254.169.254`), private and reserved ranges are all blocked.
+> Remote URLs are guarded against SSRF. Only `http` and `https` are accepted, and every IP the host resolves to must be a public address - loopback, link-local (including the cloud metadata endpoint `169.254.169.254`), private and reserved ranges are all blocked.
+>
+> Fetched files must be within the maximum upload size.
 
 ---
 
@@ -255,7 +276,7 @@ Authorization: Bearer {{token}}
 | `mime_type` | string | e.g. `image/png` |
 | `extension` | string | e.g. `png` |
 | `path` | string | Storage path |
-| `tags` | array | Array of **existing tag IDs**. The list is synced — tags you leave out are detached. An unknown ID returns `400`. |
+| `tags` | array | Array of **existing tag IDs**. The list is synced - tags you leave out are detached. An unknown ID returns `400`. |
 
 ---
 
@@ -275,13 +296,13 @@ Authorization: Bearer {{token}}
 ```
 
 > [!WARNING]
-> An asset that is still attached to a product or a category cannot be deleted. Detach it from its [linked resources](./linked-resources.md) first, otherwise the request is refused and the file is left in place.
+> An asset that is still attached to a product or a category cannot be deleted. Detach it from its [linked resources](./linked-resources.md) first, otherwise the request is refused with `409 Conflict` (previously `404`).
 
 ---
 
 ## GET - Download Asset
 
-Request a download link for an asset. The endpoint does not stream the file itself — it returns a short-lived URL that you then fetch.
+Request a download link for an asset. The endpoint does not stream the file itself - it returns a short-lived URL that you then fetch.
 
 **Endpoint:**
 ```
@@ -320,7 +341,7 @@ GET {{url}}/api/v1/rest/assets/signUrlDownload/210
 The URL must carry a valid Laravel signature. Requests with a missing, tampered, or expired signature are rejected.
 
 > [!TIP]
-> If you need to give a **person** access to a file, a [shared link](./shared-links.md) is usually the better tool — it has an expiry, a revoke switch, view/download counters, and a proper viewer page.
+> If you need to give a **person** access to a file, a [shared link](./shared-links.md) is usually the better tool - it has an expiry, a revoke switch, view/download counters, and a proper viewer page.
 
 ---
 
