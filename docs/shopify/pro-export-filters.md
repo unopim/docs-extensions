@@ -20,7 +20,8 @@ Open **Data Transfer → Exports → Create Export**, set **Type** to `Shopify P
 | **Time Condition** | `No date condition`, `Updated over the last N days`, `Updated between two dates`, or `Updated since last export`. |
 | **Attribute Conditions** | Build your own rules on any attribute - see below. |
 | **With Media** | Off suppresses images, videos and files entirely, so only text data is sent. |
-| **With Associations** | Include UnoPim associations (related, up-sell, cross-sell) in the export. |
+| **With Associations** | Include UnoPim associations (related, up-sell, cross-sell, and bundles) in the export. |
+| **Export with Catalog Pricing** | On by default. Syncs catalog publications, unpublishing of excluded products, fixed catalog prices, B2B quantity rules, and volume pricing breaks after core product export. |
 
 ---
 
@@ -87,6 +88,15 @@ SKU is not offered here, because the export already has a dedicated SKU field.
 ## With Media
 
 Turning **With Media** off is not just cosmetic - no files are uploaded to Shopify at all, and file-type metafields are dropped from the payload. Use it when you want a fast text-only refresh, or when the images are managed on the Shopify side.
+
+---
+
+## Export with Catalog Pricing
+
+Found in the **Output** panel alongside **With Media** and **With Associations**, **Export with Catalog Pricing** controls whether the export runs Shopify Pro's post-export catalog synchronization phases.
+
+- **On (default for new and existing profiles):** Publishes products to active auto-publish catalogs, unpublishes excluded products from catalog publications, and pushes fixed catalog prices, B2B quantity rules (MOQ, increment, maximum), and volume price breaks to Shopify price lists.
+- **Off:** Exports only core product data and sales-channel publications, skipping catalog pricing and catalog unpublishing phases for faster runs.
 
 ---
 

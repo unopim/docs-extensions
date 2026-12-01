@@ -13,7 +13,7 @@ Pro does not replace the connector. It is installed **alongside** it and quietly
 
 | Feature | What it does | Guide |
 |---|---|---|
-| **Catalogs & catalog prices** | Sell the same product at a different price per market or per B2B company location, using Shopify catalogs and price lists. | [Catalogs](./pro-catalogs) |
+| **Catalogs & catalog prices** | Sell the same product at a different price per market or per B2B company location, manage product inclusions/exclusions, and configure B2B quantity rules (MOQ, increments, max limits) & volume pricing breaks. | [Catalogs](./pro-catalogs) |
 | **Scheduled exports** | Run an export automatically - every 15 minutes, hourly, daily, or on your own cron expression. | [Scheduled Exports](./pro-scheduled-exports) |
 | **Real-time sync** | Push a product to Shopify within seconds of it being saved in UnoPim, without running an export. | [Real-Time Sync](./pro-realtime-sync) |
 | **Advanced export filters** | Narrow a product export by locale, attribute, family, category, completeness, time window, or attribute conditions; choose locales and categories on the category export. | [Export Filters](./pro-export-filters) |
@@ -68,7 +68,8 @@ The connector shows a shorter version of this table inside UnoPim under **Shopif
 | Feature | Community | Pro |
 |---|:---:|:---:|
 | Product price from the export mapping | ✅ | ✅ |
-| Catalogs and catalog prices | ❌ | ✅ |
+| Catalogs, product inclusion/exclusion, and catalog prices | ❌ | ✅ |
+| B2B Quantity Rules (MOQ, Increments, Max Limits) & Volume Pricing Breaks | ❌ | ✅ |
 
 ---
 
