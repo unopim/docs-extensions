@@ -103,19 +103,19 @@ Connect **more than one Shopify store** to the same UnoPim instance by providing
 Already exported your products? No problem. Simply re-run the export job at any time to **push updates** from UnoPim to Shopify - no manual edits needed on the Shopify side.
 
 ### Catalogs and Catalog Prices
-Build Shopify **catalogs** from UnoPim and push market-specific or B2B prices into their price lists, either as a percentage adjustment or as fixed prices from your UnoPim price attributes. See [Catalogs & Catalog Prices](./pro-catalogs).
+Build Shopify **catalogs** from UnoPim and push market-specific or B2B prices into their price lists, either as a percentage adjustment or as fixed prices from your UnoPim price attributes. See [Catalogs & Catalog Prices](./catalogs).
 
 ### Scheduled Exports
-Give an export profile a **schedule** - every 15 minutes, hourly, daily, or your own cron expression - and UnoPim runs it on its own. See [Scheduled Exports](./pro-scheduled-exports).
+Give an export profile a **schedule** - every 15 minutes, hourly, daily, or your own cron expression - and UnoPim runs it on its own. See [Scheduled Exports](./scheduled-exports).
 
 ### Real-Time Sync
-Push a product to Shopify within seconds of saving it in UnoPim, without running an export. See [Real-Time Sync](./pro-realtime-sync).
+Push a product to Shopify within seconds of saving it in UnoPim, without running an export. See [Real-Time Sync](./realtime-sync).
 
 ### Advanced Export Filters
-Narrow a product export by locale, attribute, family, category, completeness, time window, or attribute conditions. See [Advanced Export Filters](./pro-export-filters).
+Narrow a product export by locale, attribute, family, category, completeness, time window, or attribute conditions. See [Advanced Export Filters](./advanced-export-filters).
 
 ### Advanced Mapping
-Map money and all Shopify measurement metafield types, UnoPim associations, and external image and video URL attributes. See [Advanced Mapping](./pro-mapping).
+Map money and all Shopify measurement metafield types, UnoPim associations, and external image and video URL attributes. See [Advanced Mapping](./advanced-mapping).
 
 ### Import Jobs
 The connector is not just for exporting. You can also pull data **from Shopify into UnoPim** using the following import job types:

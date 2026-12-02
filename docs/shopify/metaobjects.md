@@ -72,7 +72,7 @@ Click **Add Field** for each additional field, then **Save**. A definition must 
 | **Date** / **Date & time** | A calendar date or timestamp |
 | **Color** | A hex colour value |
 | **Rating** | A rating with a min/max scale |
-| **Money** | A monetary amount. See [Advanced Mapping](./pro-mapping). |
+| **Money** | A monetary amount. See [Advanced Mapping](./advanced-mapping). |
 | **Dimension** / **Volume** / **Weight** | A measurement with its unit |
 | **Link** | A text-and-URL pair |
 | **JSON** / **ID** | Structured data or a formatted identifier |

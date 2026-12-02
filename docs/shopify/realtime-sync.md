@@ -84,7 +84,7 @@ Switch those credentials off, then clear the settings.
 
 They solve different problems and work well together:
 
-| | Real-time sync | [Scheduled export](./pro-scheduled-exports) |
+| | Real-time sync | [Scheduled export](./scheduled-exports) |
 |---|---|---|
 | **Fires on** | A product being saved | A clock |
 | **Scope** | The product that changed | Everything the filters match |

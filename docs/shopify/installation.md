@@ -70,7 +70,7 @@ In production use Supervisor, systemd, or Horizon. After updating the connector,
 
 ## Enable the Server Scheduler
 
-This step is only needed for [Scheduled Exports](./pro-scheduled-exports). Add one entry to your server's crontab:
+This step is only needed for [Scheduled Exports](./scheduled-exports). Add one entry to your server's crontab:
 
 ```bash
 * * * * * cd /path-to-your-unopim && php artisan schedule:run >> /dev/null 2>&1

@@ -70,7 +70,7 @@ This is the filter that keeps half-finished products out of a live store.
 | **Updated products between two dates** | **Start date**, **End date** | Products changed in that range. |
 | **Updated products since last export** | - | Products changed since this profile last ran. |
 
-**Updated since last export** is the one to reach for on a [scheduled export](./pro-scheduled-exports): a nightly job that only sends what actually changed, instead of re-pushing the whole catalog every night.
+**Updated since last export** is the one to reach for on a [scheduled export](./scheduled-exports): a nightly job that only sends what actually changed, instead of re-pushing the whole catalog every night.
 
 ---
 
