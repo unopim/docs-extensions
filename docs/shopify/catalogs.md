@@ -23,7 +23,7 @@ The grid shows the title, status, kind, currency, markets, pricing strategy, and
 
 ## Access scopes for catalogs and prices
 
-Catalogs work with **Manual** (custom app) and **SaaS** credentials. Set these additional scopes on the Shopify custom app used by the credential. Open **Settings -> Apps -> Develop apps**, select the app, then open **Configuration -> Admin API integration**.
+Catalogs work with **Manual** (custom app) and **SaaS** credentials. Add these scopes to the Shopify app used by the credential. In the **Dev Dashboard**, open the app's version tab, go to **Access scopes**, and click **Select scopes** - the same screen used in [Shopify Setup](./shopify-setup#step-7-configure-api-scopes).
 
 <ScopeTable :scopes="[
   { name: 'Markets', permissions: ['read_markets'] },
