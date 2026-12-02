@@ -11,6 +11,9 @@ Four jobs bring the attribute structure from Magento into UnoPim.
 
 Run them in this order: **Attribute**, **Attribute Set**, **Attribute Group**, then **Product Attribute Mapping**. Each step needs the one before it.
 
+> [!NOTE]
+> If you configured **Families** or **Attributes** on the credential's [Import Scope](./import-scope) tab, these jobs import only the selected attribute sets and attributes.
+
 ## Create a Job
 
 Go to **Data Transfer > Imports > Create Import**. Enter a unique **Code** and choose the **Type**.

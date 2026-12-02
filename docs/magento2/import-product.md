@@ -16,7 +16,7 @@ Import in this order. Each step needs the data of the earlier ones.
 2. [Store view mapping](./shopview-mapping) on the credential.
 3. [Category Attribute and Category](./import-category).
 4. [Attribute, Attribute Set, Attribute Group](./import-attribute).
-5. The [Attributes](./attribute-mapping), [Images](./image-mapping), and [Associations](./association-mapping) tabs, as far as you need them.
+5. The [Attributes](./attribute-mapping), [Images](./image-mapping), [Associations](./association-mapping), and [Import Scope](./import-scope) tabs, as far as you need them.
 6. **Magento Simple Product**, then **Magento Model Product**, then **Magento Product Association**.
 
 ## Create a Job
