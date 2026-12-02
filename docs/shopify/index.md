@@ -2,12 +2,6 @@
 
 Store Link: [View on Webkul Store](https://store.webkul.com/unopim-shopify-connector.html)
 
-Pro Version: [UnoPim Shopify Connector Pro](https://store.webkul.com/unopim-shopify-connector-pro.html)
-
-::: tip Shopify Connector Pro
-Need real-time product sync, scheduled exports, Shopify catalogs and catalog prices, advanced export filters, association mapping or external media mapping? These come with [**UnoPim Shopify Connector Pro**](https://store.webkul.com/unopim-shopify-connector-pro.html). The free connector already shows them inside UnoPim as locked features with an **Upgrade to Pro** link.
-:::
-
 <br>
 
 <div align="center">
@@ -18,7 +12,7 @@ Need real-time product sync, scheduled exports, Shopify catalogs and catalog pri
 
 ## What is the UnoPim Shopify Connector?
 
-The **UnoPim Shopify Connector** is a free, open-source tool that connects your **Shopify store** with **UnoPim** - an open-source Product Information Management (PIM) system.
+The **UnoPim Shopify Connector** connects your **Shopify store** with **UnoPim**, the Product Information Management (PIM) system.
 
 Without a PIM, managing product data across a store can get messy fast - updating descriptions, images, prices, and variants one by one is time-consuming and error-prone. This connector solves that by letting you manage all your product information in one place (UnoPim) and push it directly to Shopify whenever you're ready.
 
@@ -31,7 +25,8 @@ Whether you're adding new products, updating existing ones, or syncing data acro
 - **Export** product data from UnoPim to Shopify - categories, simple products, and products with variants.
 - **Import** data from Shopify back into UnoPim - categories, attributes, products, and more.
 - Transfer key product details including title, description, images, SEO info, SKU, barcode, price, quantity, and weight.
-- Keep your Shopify store up to date by simply re-running an export job whenever something changes.
+- Keep your Shopify store up to date by re-running an export job, on a schedule, or in real time whenever a product is saved.
+- Sell at different prices per market or B2B company location with Shopify catalogs and price lists.
 
 ---
 
@@ -107,6 +102,21 @@ Connect **more than one Shopify store** to the same UnoPim instance by providing
 ### Sync Updates Easily
 Already exported your products? No problem. Simply re-run the export job at any time to **push updates** from UnoPim to Shopify - no manual edits needed on the Shopify side.
 
+### Catalogs and Catalog Prices
+Build Shopify **catalogs** from UnoPim and push market-specific or B2B prices into their price lists, either as a percentage adjustment or as fixed prices from your UnoPim price attributes. See [Catalogs & Catalog Prices](./pro-catalogs).
+
+### Scheduled Exports
+Give an export profile a **schedule** - every 15 minutes, hourly, daily, or your own cron expression - and UnoPim runs it on its own. See [Scheduled Exports](./pro-scheduled-exports).
+
+### Real-Time Sync
+Push a product to Shopify within seconds of saving it in UnoPim, without running an export. See [Real-Time Sync](./pro-realtime-sync).
+
+### Advanced Export Filters
+Narrow a product export by locale, attribute, family, category, completeness, time window, or attribute conditions. See [Advanced Export Filters](./pro-export-filters).
+
+### Advanced Mapping
+Map money and all Shopify measurement metafield types, UnoPim associations, and external image and video URL attributes. See [Advanced Mapping](./pro-mapping).
+
 ### Import Jobs
 The connector is not just for exporting. You can also pull data **from Shopify into UnoPim** using the following import job types:
 
@@ -118,8 +128,10 @@ The connector is not just for exporting. You can also pull data **from Shopify i
 | **Shopify Product** | Imports Shopify products into UnoPim |
 | **Shopify Metafield Definitions** | Imports existing Shopify metafield definitions into UnoPim |
 | **Shopify Metaobject** | Imports Shopify metaobject definitions and their entries into UnoPim |
+| **Shopify Catalogs** | Imports Shopify catalogs into UnoPim |
+| **Shopify Catalog Prices** | Imports catalog prices from Shopify price lists |
 
-The matching export job types are **Shopify Category**, **Shopify Product**, **Shopify Metafields Definition** and **Shopify Metaobjects**.
+The matching export job types are **Shopify Category**, **Shopify Product**, **Shopify Metafields Definition**, **Shopify Metaobjects** and **Shopify Catalogs**.
 
 ---
 
@@ -135,7 +147,8 @@ Before you begin, make sure the following are in place:
 | **Shopify Plan** | Any plan with Admin API access |
 | **Shopify Admin Access** | Needed to create a custom app and generate API credentials |
 | **Terminal / Server Access** | Required to run installation commands |
-| **Queue worker** | A running `php artisan queue:work` process. Exports, imports and Shopify bulk-operation polling run on the queue. |
+| **Queue worker** | A running `php artisan queue:work` process. Exports, imports, real-time pushes and Shopify bulk-operation polling run on the queue. |
+| **Server scheduler** | Required for scheduled exports (`php artisan schedule:run` every minute) |
 
 
 

@@ -2,7 +2,7 @@
 
 A **catalog** in Shopify is how one store sells the same product at a different price to a different audience - a region, a country, or a B2B company location. Shopify stores this as a *catalog* attached to one or more *markets*, with a *price list* behind it.
 
-Shopify Pro lets you build and maintain those catalogs from UnoPim, and push prices into them from your UnoPim price attributes.
+The connector lets you build and maintain those catalogs from UnoPim, and push prices into them from your UnoPim price attributes.
 
 > [!IMPORTANT]
 > Catalogs and catalog prices work with both **Manual** (custom app) and **SaaS** Shopify credentials.
@@ -18,6 +18,22 @@ Go to **Shopify → Credentials**, edit the credential for the store you want, a
 ![Catalogs tab on a Shopify credential](./images/pro-catalogs-list.png)
 
 The grid shows the title, status, kind, currency, markets, pricing strategy, and whether the catalog has been synced to Shopify yet.
+
+---
+
+## Access scopes for catalogs and prices
+
+Catalogs work with **Manual** (custom app) and **SaaS** credentials. Set these additional scopes on the Shopify custom app used by the credential. Open **Settings -> Apps -> Develop apps**, select the app, then open **Configuration -> Admin API integration**.
+
+<ScopeTable :scopes="[
+  { name: 'Markets', permissions: ['read_markets'] },
+  { name: 'Catalogs and price lists', permissions: ['write_products', 'read_products'] }
+]" />
+
+`write_products` is required to create or update catalogs, price lists, and fixed catalog prices. Shopify does not provide a separate price-list access scope. `read_markets` lets the connector load the markets available for a catalog.
+
+> [!IMPORTANT]
+> The Shopify user who creates or edits catalogs also needs Shopify permissions to view markets and create or edit catalogs. API scopes alone are not enough.
 
 ---
 
@@ -115,7 +131,7 @@ If Shopify refuses something, the reason is written back onto the catalog and sh
 
 Catalog **prices** are not sent by the catalog export - they ride along with the **product** export.
 
-Run your normal **Shopify Product** export for the same credential. After the products are synced, Pro runs a catalog price phase that writes the fixed prices into each catalog's price list.
+Run your normal **Shopify Product** export for the same credential. After the products are synced, the connector runs a catalog price phase that writes the fixed prices into each catalog's price list.
 
 The job log tells you exactly what happened:
 

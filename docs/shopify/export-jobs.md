@@ -70,7 +70,7 @@ This job handles both simple products and configurable products with variants.
 | **Identifiers** *(optional)* | Enter one or more SKUs to export only those products |
 | **Status** *(optional)* | Export only enabled products, only disabled products, or all |
 
-Other filters on this form (locales, attributes, families, categories, completeness, dates, attribute conditions, media and associations, schedule) are marked **Pro** and need [Shopify Connector Pro](./pro).
+Other filters on this form (locales, attributes, families, categories, completeness, dates, attribute conditions, media and associations, schedule) are covered in [Advanced Export Filters](./pro-export-filters) and [Scheduled Exports](./pro-scheduled-exports).
 
 5. Click **Save Export**.
 
